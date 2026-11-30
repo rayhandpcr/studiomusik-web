@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminStudioController;
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\AdminContactMessageController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CostSplitController;
@@ -73,7 +76,23 @@ Route::middleware('auth')->group(function () {
 
 // Area Administrator (Auth + Admin Role)
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', [AdminContactMessageController::class, 'index'])->name('dashboard');
+    // Dashboard
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+    // Kelola Pengguna
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
+    Route::put('/users/{user}', [AdminUserController::class, 'update'])->name('users.update');
+    Route::patch('/users/{user}/toggle-status', [AdminUserController::class, 'toggleStatus'])->name('users.toggle-status');
+    Route::post('/users/{user}/send-reset', [AdminUserController::class, 'sendResetPassword'])->name('users.send-reset');
+
+    // Kelola Studio
+    Route::get('/studios', [AdminStudioController::class, 'index'])->name('studios.index');
+    Route::post('/studios', [AdminStudioController::class, 'store'])->name('studios.store');
+    Route::put('/studios/{studio}', [AdminStudioController::class, 'update'])->name('studios.update');
+    Route::patch('/studios/{studio}/toggle-status', [AdminStudioController::class, 'toggleStatus'])->name('studios.toggle-status');
+
+    // Pesan Masuk (Kontak Landing)
     Route::get('/messages', [AdminContactMessageController::class, 'index'])->name('messages.index');
     Route::patch('/messages/{message}/read', [AdminContactMessageController::class, 'markAsRead'])->name('messages.read');
     Route::delete('/messages/{message}', [AdminContactMessageController::class, 'destroy'])->name('messages.destroy');

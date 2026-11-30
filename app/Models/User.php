@@ -11,7 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['name', 'email', 'password', 'role', 'phone'])]
+#[Fillable(['name', 'email', 'password', 'role', 'phone', 'status'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -32,6 +32,14 @@ class User extends Authenticatable
     public function isPelanggan(): bool
     {
         return $this->role === 'pelanggan';
+    }
+
+    /**
+     * Determine if the user status is active.
+     */
+    public function isActive(): bool
+    {
+        return $this->status === 'aktif';
     }
 
     /**

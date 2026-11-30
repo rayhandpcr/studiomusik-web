@@ -26,6 +26,16 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        ::selection {
+            background: #A0AA54;
+            color: #1C3562;
+        }
+
+        ::-moz-selection {
+            background: #A0AA54;
+            color: #1C3562;
+        }
+
         a {
             color: inherit;
             text-decoration: none;

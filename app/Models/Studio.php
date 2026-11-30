@@ -10,10 +10,13 @@ class Studio extends Model
     protected $fillable = [
         'name',
         'capacity',
+        'area',
         'description',
+        'facilities',
         'price_per_hour',
         'image',
         'status',
+        'operational_hours',
     ];
 
     /**
