@@ -23,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'payment_proof',
     'paid_at',
     'notes',
+    'admin_notes',
 ])]
 class Reservation extends Model
 {

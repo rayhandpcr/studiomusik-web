@@ -52,10 +52,11 @@
             font-family: 'Times New Roman', Times, Georgia, serif;
         }
 
-        /* ================= SIDEBAR KIRI (220px) ================= */
+        /* ================= SIDEBAR KIRI (230px) ================= */
         .sidebar {
-            width: 220px;
-            min-width: 220px;
+            width: 230px;
+            min-width: 230px;
+            flex-shrink: 0;
             background: #FFFFFF;
             border-right: 1px solid rgba(71, 89, 116, 0.16);
             min-height: 100vh;
@@ -178,6 +179,8 @@
             min-height: 64px;
             border-bottom: 1px solid rgba(71, 89, 116, 0.16);
             padding: 0 36px;
+            width: 100%;
+            box-sizing: border-box;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -225,10 +228,86 @@
         /* ================= KONTEN HALAMAN ================= */
         .page-content {
             flex: 1;
-            padding: 32px 36px 64px;
-            max-width: 1240px;
             width: 100%;
-            margin: 0 auto;
+            max-width: 1240px;
+            padding: 28px 36px 48px;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        /* Tombol Kembali Standar Global */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: #FFFFFF;
+            border: 1px solid rgba(71, 89, 116, 0.26);
+            border-radius: 8px;
+            color: #1C3562;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            box-shadow: 0 1px 2px rgba(28, 53, 98, 0.05);
+            transition: all 0.2s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn-back svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-width: 2;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-back:hover {
+            background: rgba(28, 53, 98, 0.05);
+            border-color: #1C3562;
+            color: #1C3562;
+        }
+
+        .btn-back:hover svg {
+            transform: translateX(-2px);
+        }
+
+        /* Tombol Header Aksi Modern */
+        .btn-header-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            background: #FFFFFF;
+            border: 1px solid rgba(71, 89, 116, 0.28);
+            border-radius: 8px;
+            color: #1C3562;
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            font-weight: 500;
+            text-decoration: none;
+            box-shadow: 0 1px 2px rgba(28, 53, 98, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .btn-header-action svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            stroke-width: 2;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-header-action:hover {
+            background: rgba(28, 53, 98, 0.05);
+            border-color: #1C3562;
+            color: #1C3562;
+        }
+
+        .btn-header-action:hover svg {
+            transform: translateX(2px);
         }
 
         /* Alert Notifikasi */
@@ -472,7 +551,7 @@
             <a href="{{ route('notifications.index') }}" class="sidebar-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}">
                 Notifikasi
             </a>
-            <a href="{{ route('reservations.index', ['tab' => 'selesai']) }}" class="sidebar-link {{ request('tab') === 'selesai' ? 'active' : '' }}">
+            <a href="{{ route('history.index') }}" class="sidebar-link {{ request()->routeIs('history*') ? 'active' : '' }}">
                 Riwayat
             </a>
         </nav>

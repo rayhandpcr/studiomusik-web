@@ -46,22 +46,15 @@ class AdminUserController extends Controller
 
         $users = $query->orderBy('name')->paginate(10)->withQueryString();
 
-        // Mode Tambah atau Ubah Pengguna
-        $isCreating = $request->has('create');
-        $editingUser = null;
+        return view('admin.users.index', compact('users'));
+    }
 
-        if (! $isCreating) {
-            if ($editId = $request->query('edit')) {
-                $editingUser = User::find($editId);
-            }
-
-            // Jika tidak ada parameter edit dan tidak sedang create, pilih user pertama dari list jika ada
-            if (! $editingUser && $users->isNotEmpty()) {
-                $editingUser = $users->first();
-            }
-        }
-
-        return view('admin.users.index', compact('users', 'editingUser', 'isCreating'));
+    /**
+     * Show the form for creating a new user.
+     */
+    public function create(): View
+    {
+        return view('admin.users.create');
     }
 
     /**
@@ -82,8 +75,16 @@ class AdminUserController extends Controller
 
         $user = User::create($validated);
 
-        return redirect()->route('admin.users.index', ['edit' => $user->id])
+        return redirect()->route('admin.users.index')
             ->with('success', "Pengguna baru {$user->name} berhasil ditambahkan.");
+    }
+
+    /**
+     * Show the form for editing the specified user.
+     */
+    public function edit(User $user): View
+    {
+        return view('admin.users.edit', compact('user'));
     }
 
     /**
@@ -101,7 +102,7 @@ class AdminUserController extends Controller
 
         $user->update($validated);
 
-        return redirect()->route('admin.users.index', ['edit' => $user->id])
+        return redirect()->route('admin.users.index')
             ->with('success', "Perubahan data pengguna {$user->name} berhasil disimpan.");
     }
 

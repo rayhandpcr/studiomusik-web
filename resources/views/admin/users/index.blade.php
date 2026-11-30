@@ -405,7 +405,7 @@
         </form>
 
         <!-- Tombol Tambah Pengguna Baru -->
-        <a href="{{ route('admin.users.index', ['create' => 1]) }}#form-pengguna" class="btn-add-primary">
+        <a href="{{ route('admin.users.create') }}" class="btn-add-primary">
             + Pengguna
         </a>
     </div>
@@ -432,7 +432,7 @@
                     </tr>
                 @else
                     @foreach ($users as $u)
-                        <tr class="{{ (!$isCreating && $editingUser && $editingUser->id === $u->id) ? 'selected-user' : '' }}">
+                        <tr>
                             <td style="font-weight: 600;">{{ $u->name }}</td>
                             <td>{{ $u->email }}</td>
                             <td>{{ $u->phone ?? '-' }}</td>
@@ -445,7 +445,7 @@
                                 @endif
                             </td>
                             <td>
-                                <a href="{{ route('admin.users.index', ['edit' => $u->id]) }}#form-pengguna" class="link-action">
+                                <a href="{{ route('admin.users.edit', $u) }}" class="link-action">
                                     Ubah
                                 </a>
 
@@ -500,159 +500,5 @@
             </div>
         @endif
     </div>
-</div>
-
-<!-- ================= KARTU 2: FORM TAMBAH / UBAH PENGGUNA ================= -->
-<div class="user-card" id="form-pengguna">
-    <h2 class="card-title-serif font-serif" style="margin-bottom: 4px;">
-        @if ($isCreating)
-            Form tambah pengguna
-        @elseif ($editingUser)
-            Form ubah pengguna &middot; {{ $editingUser->name }}
-        @else
-            Form pengguna
-        @endif
-    </h2>
-    <p style="font-size: 12.5px; color: #475974; margin-bottom: 20px;">
-        Pengguna dipilih dari tabel. Perubahan tidak menghapus riwayat reservasi.
-    </p>
-
-    @if ($isCreating)
-        <!-- Form Tambah Pengguna Baru -->
-        <form method="POST" action="{{ route('admin.users.store') }}">
-            @csrf
-
-            <!-- Baris 1: Nama & Email -->
-            <div class="form-grid-2">
-                <div class="form-group">
-                    <label for="createName" class="form-label">Nama lengkap</label>
-                    <input type="text" id="createName" name="name" value="{{ old('name') }}" class="form-control" required placeholder="Contoh: Ahmad Dhani">
-                    @error('name')
-                        <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="form-group">
-                    <label for="createEmail" class="form-label">Email</label>
-                    <input type="email" id="createEmail" name="email" value="{{ old('email') }}" class="form-control" required placeholder="contoh@gmail.com">
-                    @error('email')
-                        <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                    @enderror
-                </div>
-            </div>
-
-            <!-- Baris 2: WhatsApp, Peran, Status -->
-            <div class="form-grid-3">
-                <div class="form-group">
-                    <label for="createPhone" class="form-label">WhatsApp</label>
-                    <input type="text" id="createPhone" name="phone" value="{{ old('phone') }}" class="form-control" required placeholder="081234567890">
-                    @error('phone')
-                        <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="form-group">
-                    <label for="createRole" class="form-label">Peran</label>
-                    <select id="createRole" name="role" class="form-control" required>
-                        <option value="pelanggan" {{ old('role') === 'pelanggan' ? 'selected' : '' }}>Pelanggan</option>
-                        <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Admin</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="createStatus" class="form-label">Status akun</label>
-                    <select id="createStatus" name="status" class="form-control" required>
-                        <option value="aktif" {{ old('status', 'aktif') === 'aktif' ? 'selected' : '' }}>Aktif</option>
-                        <option value="tidak_aktif" {{ old('status') === 'tidak_aktif' ? 'selected' : '' }}>Tidak aktif</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Baris 3: Kata Sandi Baru -->
-            <div class="form-group" style="margin-bottom: 20px; max-width: 50%;">
-                <label for="createPassword" class="form-label">Kata sandi awal (minimal 8 karakter)</label>
-                <input type="password" id="createPassword" name="password" class="form-control" required placeholder="••••••••">
-                @error('password')
-                    <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                @enderror
-            </div>
-
-            <!-- Baris Tombol -->
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button type="submit" class="btn-submit-primary">Simpan pengguna</button>
-                <a href="{{ route('admin.users.index') }}" class="btn-cancel-outline">Batal</a>
-            </div>
-        </form>
-    @elseif ($editingUser)
-        <!-- Form Ubah Pengguna -->
-        <form method="POST" action="{{ route('admin.users.update', $editingUser->id) }}">
-            @csrf
-            @method('PUT')
-
-            <!-- Baris 1: Nama & Email -->
-            <div class="form-grid-2">
-                <div class="form-group">
-                    <label for="editName" class="form-label">Nama lengkap</label>
-                    <input type="text" id="editName" name="name" value="{{ old('name', $editingUser->name) }}" class="form-control" required>
-                    @error('name')
-                        <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="form-group">
-                    <label for="editEmail" class="form-label">Email</label>
-                    <input type="email" id="editEmail" name="email" value="{{ old('email', $editingUser->email) }}" class="form-control" required>
-                    @error('email')
-                        <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                    @enderror
-                </div>
-            </div>
-
-            <!-- Baris 2: WhatsApp, Peran, Status -->
-            <div class="form-grid-3">
-                <div class="form-group">
-                    <label for="editPhone" class="form-label">WhatsApp</label>
-                    <input type="text" id="editPhone" name="phone" value="{{ old('phone', $editingUser->phone) }}" class="form-control" required>
-                    @error('phone')
-                        <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="form-group">
-                    <label for="editRole" class="form-label">Peran</label>
-                    <select id="editRole" name="role" class="form-control" required>
-                        <option value="pelanggan" {{ old('role', $editingUser->role) === 'pelanggan' ? 'selected' : '' }}>Pelanggan</option>
-                        <option value="admin" {{ old('role', $editingUser->role) === 'admin' ? 'selected' : '' }}>Admin</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="editStatus" class="form-label">Status akun</label>
-                    <select id="editStatus" name="status" class="form-control" required>
-                        <option value="aktif" {{ old('status', $editingUser->status) === 'aktif' ? 'selected' : '' }}>Aktif</option>
-                        <option value="tidak_aktif" {{ old('status', $editingUser->status) === 'tidak_aktif' ? 'selected' : '' }}>Tidak aktif</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Baris Tombol Bawah -->
-            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px;">
-                <button type="submit" class="btn-submit-primary">Simpan perubahan</button>
-                <a href="{{ route('admin.users.index') }}" class="btn-cancel-outline">Batal</a>
-            </div>
-        </form>
-
-        <!-- Form Kirim Reset Kata Sandi Terpisah -->
-        <form method="POST" action="{{ route('admin.users.send-reset', $editingUser->id) }}" style="margin-top: 12px;">
-            @csrf
-            <button type="submit" class="btn-reset-outline">
-                Kirim reset kata sandi
-            </button>
-        </form>
-    @else
-        <p style="font-size: 13px; color: #475974;">
-            Pilih pengguna dari tabel di atas untuk mengubah data, atau klik tombol <strong>+ Pengguna</strong> untuk membuat akun baru.
-        </p>
-    @endif
 </div>
 @endsection

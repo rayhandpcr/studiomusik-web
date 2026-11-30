@@ -82,6 +82,54 @@
         background: #15284B;
     }
 
+    .btn-filter-active {
+        background: #1C3562;
+        color: #F9FAFC;
+        font-weight: 600;
+        font-size: 12px;
+        padding: 7px 15px;
+        border-radius: 6px;
+        border: 1px solid #1C3562;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 33px;
+        box-sizing: border-box;
+        transition: all 0.15s ease;
+    }
+
+    .btn-filter-active:hover {
+        background: #15284B;
+        border-color: #15284B;
+        color: #F9FAFC;
+    }
+
+    .btn-filter-outline {
+        background: #FFFFFF;
+        border: 1px solid rgba(71, 89, 116, 0.32);
+        color: #1C3562;
+        font-weight: 500;
+        font-size: 12px;
+        padding: 7px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 33px;
+        box-sizing: border-box;
+        transition: all 0.15s ease;
+    }
+
+    .btn-filter-outline:hover {
+        background: rgba(28, 53, 98, 0.05);
+        border-color: #1C3562;
+        color: #1C3562;
+    }
+
     /* Grid Statistik 4 Kolom */
     .stats-grid-4 {
         display: grid;
@@ -170,10 +218,10 @@
         display: block;
     }
 
-    /* Grid Baris 3: 2 Kolom */
+    /* Grid Baris 3: Lebar Penuh */
     .bottom-grid-2 {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
         gap: 20px;
     }
 
@@ -273,23 +321,33 @@
     <div>
         <div class="dash-eyebrow">Admin / desktop</div>
         <h1 class="dash-h1 font-serif">Dashboard admin</h1>
-        <p class="dash-sub">Ringkasan operasional dan jadwal studio pada tanggal yang dipilih.</p>
+        <p class="dash-sub">
+            {{ $showAll ? 'Ringkasan operasional dan seluruh jadwal studio dari waktu ke waktu.' : 'Ringkasan operasional dan jadwal studio pada tanggal yang dipilih.' }}
+        </p>
     </div>
 
-    <!-- Form Filter Tanggal -->
-    <form method="GET" action="{{ route('admin.dashboard') }}" class="date-filter-form">
-        <label for="dateInput" class="date-filter-label">Tanggal jadwal</label>
-        <input type="date" id="dateInput" name="date" value="{{ $selectedDate }}" class="date-input-field">
-        <button type="submit" class="btn-filter-submit">Tampilkan</button>
-    </form>
+    <!-- Form Filter Tanggal & Tombol Semua Reservasi -->
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <form method="GET" action="{{ route('admin.dashboard') }}" class="date-filter-form" style="margin: 0;">
+            <label for="dateInput" class="date-filter-label">Tanggal jadwal</label>
+            <input type="date" id="dateInput" name="date" value="{{ $selectedDate }}" class="date-input-field">
+            <button type="submit" class="{{ ! $showAll ? 'btn-filter-active' : 'btn-filter-outline' }}">
+                Tampilkan
+            </button>
+        </form>
+
+        <a href="{{ route('admin.dashboard', ['mode' => 'all']) }}" class="{{ $showAll ? 'btn-filter-active' : 'btn-filter-outline' }}">
+            Semua reservasi
+        </a>
+    </div>
 </div>
 
 <!-- ================= BARIS 1: 4 KARTU STATISTIK ================= -->
 <div class="stats-grid-4">
-    <!-- Kartu 1: Reservasi Hari Ini -->
+    <!-- Kartu 1: Total Reservasi / Reservasi Hari Ini -->
     <div class="stat-card">
-        <div class="stat-label">Reservasi hari ini</div>
-        <div class="stat-val font-serif">{{ $reservationsToday }}</div>
+        <div class="stat-label">{{ $showAll ? 'Total reservasi' : 'Reservasi hari ini' }}</div>
+        <div class="stat-val font-serif">{{ $reservationsCount }}</div>
     </div>
 
     <!-- Kartu 2: Jam Terpesan -->
@@ -311,14 +369,35 @@
     </div>
 </div>
 
-<!-- ================= BARIS 2: KARTU LEBAR PENUH (JADWAL HARIAN) ================= -->
+<!-- ================= BARIS 2: KARTU LEBAR PENUH (JADWAL HARIAN / SEMUA) ================= -->
 <div class="table-container-card">
-    <h2 class="card-header-serif font-serif">Jadwal harian &middot; {{ $formattedDate }}</h2>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
+        @if ($showAll)
+            <h2 class="card-header-serif font-serif" style="margin-bottom: 0;">Semua jadwal reservasi</h2>
+            <a href="{{ route('admin.reservations.index') }}" class="btn-header-action">
+                <span>Kelola semua</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        @else
+            <h2 class="card-header-serif font-serif" style="margin-bottom: 0;">Jadwal harian &middot; {{ $formattedDate }}</h2>
+            <a href="{{ route('admin.reservations.index', ['date' => $selectedDate]) }}" class="btn-header-action">
+                <span>Kelola reservasi</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        @endif
+    </div>
 
     <div class="admin-table-wrap">
         <table class="admin-table">
             <thead>
                 <tr>
+                    @if ($showAll)
+                        <th>Tanggal</th>
+                    @endif
                     <th>Jam</th>
                     <th>Studio</th>
                     <th>Reservasi</th>
@@ -328,15 +407,20 @@
                 </tr>
             </thead>
             <tbody>
-                @if ($dailySchedules->isEmpty())
+                @if ($schedules->isEmpty())
                     <tr>
-                        <td colspan="6" style="text-align: center; padding: 36px 14px; color: #475974;">
-                            Belum ada jadwal reservasi pada tanggal ini.
+                        <td colspan="{{ $showAll ? 7 : 6 }}" style="text-align: center; padding: 36px 14px; color: #475974;">
+                            {{ $showAll ? 'Belum ada data reservasi.' : 'Belum ada jadwal reservasi pada tanggal ini.' }}
                         </td>
                     </tr>
                 @else
-                    @foreach ($dailySchedules as $sched)
+                    @foreach ($schedules as $sched)
                         <tr>
+                            @if ($showAll)
+                                <td style="font-weight: 600;">
+                                    {{ $sched->reservation_date ? \Carbon\Carbon::parse($sched->reservation_date)->translatedFormat('d M Y') : '-' }}
+                                </td>
+                            @endif
                             <td style="font-weight: 600;">{{ $sched->start_time }}–{{ $sched->end_time }}</td>
                             <td>{{ $sched->studio?->name ?? 'Studio' }}</td>
                             <td style="font-family: monospace; font-size: 12.5px;">{{ $sched->booking_code }}</td>
@@ -363,9 +447,9 @@
     </span>
 </div>
 
-<!-- ================= BARIS 3: GRID 2 KOLOM ================= -->
+<!-- ================= BARIS 3: KARTU PERLU DITINJAU (LEBAR PENUH) ================= -->
 <div class="bottom-grid-2">
-    <!-- Kartu Kiri: Perlu Ditinjau -->
+    <!-- Kartu: Perlu Ditinjau -->
     <div class="admin-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
             <h2 class="card-header-serif font-serif" style="margin-bottom: 0;">Perlu ditinjau</h2>
@@ -388,7 +472,7 @@
                 </div>
             </div>
 
-            <a href="{{ url('/admin/extensions') }}" class="btn-action-primary">
+            <a href="{{ route('admin.extensions.index') }}" class="btn-action-primary">
                 Tinjau permintaan
             </a>
         @else
@@ -396,30 +480,6 @@
                 Tidak ada permintaan perpanjangan yang menunggu persetujuan.
             </p>
         @endif
-    </div>
-
-    <!-- Kartu Kanan: Akses Cepat -->
-    <div class="admin-card">
-        <h2 class="card-header-serif font-serif" style="margin-bottom: 4px;">Akses cepat</h2>
-        <p style="font-size: 13px; color: #475974; margin-bottom: 16px;">
-            Kelola data dan operasional studio dari satu tempat.
-        </p>
-
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="{{ url('/admin/reservations') }}" class="btn-quick-outline">
-                Kelola reservasi
-            </a>
-            <a href="{{ route('admin.users.index') }}" class="btn-quick-outline">
-                Kelola pengguna
-            </a>
-            <a href="{{ route('admin.studios.index') }}" class="btn-quick-outline">
-                Kelola studio
-            </a>
-        </div>
-
-        <div style="font-size: 12px; color: #475974; margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(71, 89, 116, 0.14);">
-            Studio aktif: <strong>{{ $activeStudiosCount }}</strong> &middot; pengguna terdaftar: <strong>{{ $totalUsersCount }}</strong>
-        </div>
     </div>
 </div>
 @endsection

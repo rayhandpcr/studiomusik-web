@@ -15,6 +15,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'extra_cost',
     'reason',
     'status',
+    'approved_by',
+    'approved_at',
+    'admin_notes',
 ])]
 class ReservationExtension extends Model
 {
@@ -30,6 +33,7 @@ class ReservationExtension extends Model
         return [
             'extra_hours' => 'integer',
             'extra_cost' => 'integer',
+            'approved_at' => 'datetime',
         ];
     }
 
@@ -47,6 +51,14 @@ class ReservationExtension extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Relationship to Approver (Admin).
+     */
+    public function approver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approved_by');
     }
 
     /**

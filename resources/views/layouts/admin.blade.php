@@ -52,10 +52,11 @@
             font-family: 'Times New Roman', Times, Georgia, serif;
         }
 
-        /* ================= SIDEBAR KIRI (220px) ================= */
+        /* ================= SIDEBAR KIRI (230px) ================= */
         .sidebar {
-            width: 220px;
-            min-width: 220px;
+            width: 230px;
+            min-width: 230px;
+            flex-shrink: 0;
             background: #FFFFFF;
             border-right: 1px solid rgba(71, 89, 116, 0.16);
             min-height: 100vh;
@@ -178,6 +179,8 @@
             min-height: 64px;
             border-bottom: 1px solid rgba(71, 89, 116, 0.16);
             padding: 0 36px;
+            width: 100%;
+            box-sizing: border-box;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -225,10 +228,86 @@
         /* ================= KONTEN HALAMAN ================= */
         .page-content {
             flex: 1;
-            padding: 32px 36px 64px;
-            max-width: 1240px;
             width: 100%;
-            margin: 0 auto;
+            max-width: 1240px;
+            padding: 28px 36px 48px;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        /* Tombol Kembali Standar Global */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: #FFFFFF;
+            border: 1px solid rgba(71, 89, 116, 0.26);
+            border-radius: 8px;
+            color: #1C3562;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            box-shadow: 0 1px 2px rgba(28, 53, 98, 0.05);
+            transition: all 0.2s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn-back svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-width: 2;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-back:hover {
+            background: rgba(28, 53, 98, 0.05);
+            border-color: #1C3562;
+            color: #1C3562;
+        }
+
+        .btn-back:hover svg {
+            transform: translateX(-2px);
+        }
+
+        /* Tombol Header Aksi Modern */
+        .btn-header-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            background: #FFFFFF;
+            border: 1px solid rgba(71, 89, 116, 0.28);
+            border-radius: 8px;
+            color: #1C3562;
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            font-weight: 500;
+            text-decoration: none;
+            box-shadow: 0 1px 2px rgba(28, 53, 98, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .btn-header-action svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            stroke-width: 2;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-header-action:hover {
+            background: rgba(28, 53, 98, 0.05);
+            border-color: #1C3562;
+            color: #1C3562;
+        }
+
+        .btn-header-action:hover svg {
+            transform: translateX(2px);
         }
 
         /* Alert Notifikasi */
@@ -366,19 +445,19 @@
 
         <!-- Menu Navigasi Utama -->
         <nav class="sidebar-menu">
-            <a href="{{ route('admin.dashboard') }}" class="sidebar-link {{ request()->routeIs('admin.dashboard*') ? 'active' : '' }}">
+            <a href="{{ route('admin.dashboard') }}" class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                 <span>Dashboard</span>
             </a>
-            <a href="{{ route('admin.users.index') }}" class="sidebar-link {{ request()->routeIs('admin.users*') ? 'active' : '' }}">
+            <a href="{{ route('admin.users.index') }}" class="sidebar-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
                 <span>Kelola pengguna</span>
             </a>
-            <a href="{{ route('admin.studios.index') }}" class="sidebar-link {{ request()->routeIs('admin.studios*') ? 'active' : '' }}">
+            <a href="{{ route('admin.studios.index') }}" class="sidebar-link {{ request()->routeIs('admin.studios.*') ? 'active' : '' }}">
                 <span>Kelola studio</span>
             </a>
-            <a href="{{ url('/admin/reservations') }}" class="sidebar-link {{ request()->is('admin/reservations*') ? 'active' : '' }}">
+            <a href="{{ route('admin.reservations.index') }}" class="sidebar-link {{ request()->routeIs('admin.reservations.*') ? 'active' : '' }}">
                 <span>Kelola reservasi</span>
             </a>
-            <a href="{{ url('/admin/extensions') }}" class="sidebar-link {{ request()->is('admin/extensions*') ? 'active' : '' }}">
+            <a href="{{ route('admin.extensions.index') }}" class="sidebar-link {{ request()->routeIs('admin.extensions.*') ? 'active' : '' }}">
                 <span>Permintaan perpanjangan</span>
             </a>
         </nav>
@@ -388,7 +467,7 @@
 
         <!-- Menu Utilitas Bawah -->
         <div class="sidebar-bottom">
-            <a href="{{ route('profile.edit') }}" class="sidebar-link {{ request()->routeIs('profile.*') ? 'active' : '' }}">
+            <a href="{{ route('admin.profile.edit') }}" class="sidebar-link {{ request()->routeIs('admin.profile*') ? 'active' : '' }}">
                 <span>Pengaturan akun</span>
             </a>
             <a href="{{ route('landing') }}" class="sidebar-link">
@@ -414,19 +493,23 @@
             <div class="topbar-right">
                 @php
                     $pendingExtCount = \App\Models\ReservationExtension::where('status', 'menunggu')->count();
+                    $unreadAdminNotif = auth()->check()
+                        ? \App\Models\CustomerNotification::where('user_id', auth()->id())->where('is_read', false)->count()
+                        : 0;
+                    $adminTotalBadge = $pendingExtCount + $unreadAdminNotif;
                 @endphp
                 <!-- Ikon Lonceng -->
-                <a href="{{ url('/admin/extensions') }}" class="topbar-action-icon" title="Permintaan perpanjangan ({{ $pendingExtCount }} tertunda)">
+                <a href="{{ route('admin.notifications.index') }}" class="topbar-action-icon" title="Notifikasi ({{ $adminTotalBadge }} baru)" style="position: relative;">
                     <svg width="20" height="20" viewBox="0 0 24 24">
                         <path d="M12 2a6 6 0 0 0-6 6v3.586l-.707.707A1 1 0 0 0 5 13v1a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a1 1 0 0 0-.293-.707L18 11.586V8a6 6 0 0 0-6-6zm0 19a3 3 0 0 0 2.83-2H9.17A3 3 0 0 0 12 21z" />
                     </svg>
-                    @if ($pendingExtCount > 0)
+                    @if ($adminTotalBadge > 0)
                         <span style="position: absolute; top: -1px; right: -1px; width: 8px; height: 8px; background: #A0AA54; border-radius: 50%; border: 1.5px solid #FFFFFF;"></span>
                     @endif
                 </a>
 
                 <!-- Ikon Profil Bulat -->
-                <a href="{{ route('profile.edit') }}" class="topbar-action-icon" title="Pengaturan akun ({{ auth()->user()->name ?? 'Admin' }})">
+                <a href="{{ route('admin.profile.edit') }}" class="topbar-action-icon" title="Pengaturan akun ({{ auth()->user()->name ?? 'Admin' }})">
                     <svg width="22" height="22" viewBox="0 0 24 24">
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm-6 11.606c1.47-2.19 3.593-3.606 6-3.606s4.53 1.416 6 3.606A7.962 7.962 0 0 1 12 20a7.962 7.962 0 0 1-6-2.394z" />
                     </svg>

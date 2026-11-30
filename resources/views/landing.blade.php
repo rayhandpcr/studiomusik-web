@@ -17,11 +17,13 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 88px;
         }
 
-        section[id] {
-            scroll-margin-top: 88px;
+        #beranda,
+        #fasilitas,
+        #studio,
+        #kontak {
+            scroll-margin-top: 86px;
         }
 
         body {
@@ -441,7 +443,8 @@
 
         /* Kontak & Lokasi */
         .contact-sec {
-            padding: 64px 0;
+            padding: 64px 0 84px;
+            min-height: calc(100vh - 74px);
             background: #F1F4F9;
             border-top: 1px solid rgba(71, 89, 116, 0.16);
             border-bottom: 1px solid rgba(71, 89, 116, 0.16);
@@ -664,8 +667,8 @@
             </a>
             <nav class="nav-links" id="mainNav">
                 <a href="#beranda" data-section="beranda" class="nav-sec-link active">Beranda</a>
-                <a href="#studio-tarif" data-section="studio-tarif" class="nav-sec-link">Studio &amp; tarif</a>
                 <a href="#fasilitas" data-section="fasilitas" class="nav-sec-link">Fasilitas</a>
+                <a href="#studio" data-section="studio" class="nav-sec-link">Studio &amp; tarif</a>
                 <a href="#kontak" data-section="kontak" class="nav-sec-link">Kontak</a>
                 @auth
                     <span style="color: #475974; font-size: 13px;">Halo, {{ explode(' ', auth()->user()->name)[0] }}</span>
@@ -687,7 +690,7 @@
                     bermainmu di Studio Musik Positif.</p>
                 <div class="hero-actions">
                     <a href="{{ route('reservations.create') }}" class="btn-primary">Reservasi sekarang</a>
-                    <a href="#studio-tarif" class="btn-secondary">Lihat studio</a>
+                    <a href="#studio" class="btn-secondary">Lihat studio</a>
                 </div>
                 <p class="hero-meta">Mulai Rp70.000 / jam &middot; Buka setiap hari 09.00-23.59</p>
             </div>
@@ -766,7 +769,7 @@
         </div>
     </section>
 
-    <section id="studio-tarif" class="studio-sec">
+    <section id="studio" class="studio-sec">
         <div class="container">
             <div class="sec-head">
                 <h2 class="sec-title font-serif">Pilih studio, atur waktumu</h2>
@@ -876,7 +879,8 @@
                 <div class="footer-nav">
                     <div class="f-main">
                         <a href="#beranda">Beranda</a><span>&middot;</span>
-                        <a href="#studio-tarif">Studio &amp; tarif</a><span>&middot;</span>
+                        <a href="#fasilitas">Fasilitas</a><span>&middot;</span>
+                        <a href="#studio">Studio &amp; tarif</a><span>&middot;</span>
                         <a href="#kontak">Kontak</a>
                     </div>
                     <div class="f-sub">
@@ -892,7 +896,8 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const navLinks = document.querySelectorAll('.nav-sec-link');
-            const sectionIds = ['beranda', 'fasilitas', 'studio-tarif', 'kontak'];
+            const navbar = document.querySelector('.navbar');
+            const sectionIds = ['beranda', 'fasilitas', 'studio', 'kontak'];
             const sections = sectionIds
                 .map(id => document.getElementById(id))
                 .filter(Boolean)
@@ -907,25 +912,58 @@
                 });
             }
 
-            // Aktifkan menu sesuai URL hash saat berpindah dari halaman Masuk/Daftar
+            // Hitung posisi scroll presisi (posisi elemen - (tinggi navbar + 12px))
+            function getScrollTargetTop(targetElement) {
+                const navH = navbar ? navbar.offsetHeight : 74;
+                return targetElement.getBoundingClientRect().top + window.scrollY - (navH + 12);
+            }
+
+            // Aktifkan menu sesuai URL hash saat membuka halaman
             if (window.location.hash) {
                 const initialId = window.location.hash.replace('#', '');
                 if (sectionIds.includes(initialId)) {
                     setActiveMenu(initialId);
+                    const targetEl = document.getElementById(initialId);
+                    if (targetEl) {
+                        setTimeout(() => {
+                            window.scrollTo({
+                                top: getScrollTargetTop(targetEl),
+                                behavior: 'smooth'
+                            });
+                        }, 100);
+                    }
                 }
             }
 
-            // Aktifkan menu saat link navbar atau tombol "Lihat studio" diklik
+            // Aktifkan menu dan jalankan smooth scroll presisi saat link anchor diklik
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function() {
-                    const targetId = this.getAttribute('href').replace('#', '');
-                    if (sectionIds.includes(targetId)) {
-                        setActiveMenu(targetId);
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (!href || href === '#') return;
+                    const targetId = href.replace('#', '');
+                    const targetElement = document.getElementById(targetId);
+
+                    if (targetElement) {
+                        e.preventDefault();
+                        if (sectionIds.includes(targetId)) {
+                            setActiveMenu(targetId);
+                        }
                         isClickScrolling = true;
                         clearTimeout(clickTimer);
+
+                        const targetTop = getScrollTargetTop(targetElement);
+                        window.scrollTo({
+                            top: targetTop,
+                            behavior: 'smooth'
+                        });
+
+                        if (history.pushState) {
+                            history.pushState(null, null, '#' + targetId);
+                        }
+
                         clickTimer = setTimeout(() => {
                             isClickScrolling = false;
-                        }, 700);
+                        }, 800);
                     }
                 });
             });
@@ -934,12 +972,15 @@
             window.addEventListener('scroll', function() {
                 if (isClickScrolling) return;
 
-                if ((window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 40)) {
+                // Jika sudah mendekati paling bawah halaman, tandai kontak
+                if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 60)) {
                     setActiveMenu('kontak');
                     return;
                 }
 
-                const scrollPos = window.scrollY + 140;
+                const navH = navbar ? navbar.offsetHeight : 74;
+                const scrollPos = window.scrollY + navH + 20;
+
                 let currentId = 'beranda';
                 sections.forEach(sec => {
                     if (scrollPos >= sec.offsetTop) {
@@ -947,7 +988,7 @@
                     }
                 });
                 setActiveMenu(currentId);
-            });
+            }, { passive: true });
         });
     </script>
 </body>

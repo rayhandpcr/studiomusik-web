@@ -8,18 +8,39 @@
         margin-bottom: 16px;
     }
 
-    .back-link {
+    .back-btn-pill {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        color: #475974;
+        gap: 8px;
+        padding: 9px 16px;
+        background: #FFFFFF;
+        border: 1px solid rgba(71, 89, 116, 0.28);
+        border-radius: 8px;
+        color: #1C3562;
         font-size: 13px;
+        font-weight: 500;
         text-decoration: none;
-        transition: color 0.15s ease;
+        box-shadow: 0 1px 2px rgba(28, 53, 98, 0.05);
+        transition: all 0.2s ease;
+        margin-bottom: 16px;
     }
 
-    .back-link:hover {
+    .back-btn-pill:hover {
+        background: rgba(28, 53, 98, 0.05);
+        border-color: #1C3562;
         color: #1C3562;
+    }
+
+    .back-btn-pill svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        stroke-width: 2;
+        transition: transform 0.2s ease;
+    }
+
+    .back-btn-pill:hover svg {
+        transform: translateX(-2px);
     }
 
     .show-page-header {
@@ -255,8 +276,11 @@
 
 <!-- Navigasi Kembali -->
 <div class="show-back-nav">
-    <a href="{{ route('reservations.index') }}" class="back-link">
-        <span>&larr; Kembali ke daftar reservasi</span>
+    <a href="{{ route('reservations.index') }}" class="back-btn-pill">
+        <svg fill="none" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        <span>Kembali ke daftar reservasi</span>
     </a>
 </div>
 

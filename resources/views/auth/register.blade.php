@@ -121,6 +121,44 @@
             font-weight: 600 !important;
         }
 
+        /* Tombol Kembali Modern */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: #FFFFFF;
+            border: 1px solid rgba(71, 89, 116, 0.26);
+            border-radius: 8px;
+            color: #1C3562;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            box-shadow: 0 1px 2px rgba(28, 53, 98, 0.05);
+            transition: all 0.2s ease;
+            margin-bottom: 16px;
+        }
+
+        .btn-back svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-width: 2;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-back:hover {
+            background: rgba(28, 53, 98, 0.05);
+            border-color: #1C3562;
+            color: #1C3562;
+        }
+
+        .btn-back:hover svg {
+            transform: translateX(-2px);
+        }
+
         /* Main Layout */
         .main {
             flex: 1;
@@ -417,8 +455,8 @@
             </a>
             <nav class="nav-links">
                 <a href="{{ route('landing') }}">Beranda</a>
-                <a href="{{ url('/#studio-tarif') }}">Studio &amp; tarif</a>
                 <a href="{{ url('/#fasilitas') }}">Fasilitas</a>
+                <a href="{{ url('/#studio') }}">Studio &amp; tarif</a>
                 <a href="{{ url('/#kontak') }}">Kontak</a>
                 <a href="{{ route('login') }}">Masuk</a>
                 <a href="{{ route('register') }}" class="btn-nav-active">Daftar</a>

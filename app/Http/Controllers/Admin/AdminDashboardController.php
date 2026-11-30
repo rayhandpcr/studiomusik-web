@@ -5,8 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Reservation;
 use App\Models\ReservationExtension;
-use App\Models\Studio;
-use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -18,19 +16,9 @@ class AdminDashboardController extends Controller
      */
     public function index(Request $request): View
     {
-        $selectedDate = $request->query('date');
-
-        if (! $selectedDate) {
-            $hasToday = Reservation::whereDate('reservation_date', now()->toDateString())->exists();
-            if (! $hasToday) {
-                $nearest = Reservation::orderBy('reservation_date', 'desc')->first();
-                $selectedDate = $nearest && $nearest->reservation_date
-                    ? $nearest->reservation_date->format('Y-m-d')
-                    : now()->toDateString();
-            } else {
-                $selectedDate = now()->toDateString();
-            }
-        }
+        // Mode Semua Reservasi aktif jika tidak ada parameter date atau jika parameter mode === 'all'
+        $showAll = ! $request->filled('date') || $request->query('mode') === 'all';
+        $selectedDate = $request->query('date', now()->toDateString());
 
         try {
             $parsedDate = Carbon::parse($selectedDate);
@@ -40,26 +28,37 @@ class AdminDashboardController extends Controller
             $parsedDate = Carbon::parse($selectedDate);
         }
 
-        // 4 Kartu Ringkasan
-        $reservationsToday = Reservation::whereDate('reservation_date', $selectedDate)
-            ->where('status', '!=', 'dibatalkan')
-            ->count();
+        $formattedDate = $parsedDate->translatedFormat('d F Y');
 
-        $bookedHours = (int) Reservation::whereDate('reservation_date', $selectedDate)
-            ->where('status', '!=', 'dibatalkan')
-            ->sum('duration_hours');
+        if ($showAll) {
+            // Mode Semua Reservasi: seluruh jadwal reservasi diurutkan dari yang terbaru
+            $schedules = Reservation::with(['studio', 'user'])
+                ->orderByDesc('reservation_date')
+                ->orderByDesc('start_time')
+                ->get();
 
-        $receivedPayments = (int) Reservation::whereDate('reservation_date', $selectedDate)
-            ->where('payment_status', 'lunas')
-            ->sum('total_price');
+            $reservationsCount = Reservation::where('status', '!=', 'dibatalkan')->count();
+            $bookedHours = (int) Reservation::where('status', '!=', 'dibatalkan')->sum('duration_hours');
+            $receivedPayments = (int) Reservation::where('payment_status', 'lunas')->sum('total_price');
+        } else {
+            // Mode Filter Tanggal: jadwal khusus pada tanggal yang dipilih
+            $schedules = Reservation::with(['studio', 'user'])
+                ->whereDate('reservation_date', $selectedDate)
+                ->orderBy('start_time')
+                ->get();
+
+            $reservationsCount = Reservation::whereDate('reservation_date', $selectedDate)
+                ->where('status', '!=', 'dibatalkan')
+                ->count();
+            $bookedHours = (int) Reservation::whereDate('reservation_date', $selectedDate)
+                ->where('status', '!=', 'dibatalkan')
+                ->sum('duration_hours');
+            $receivedPayments = (int) Reservation::whereDate('reservation_date', $selectedDate)
+                ->where('payment_status', 'lunas')
+                ->sum('total_price');
+        }
 
         $pendingExtensionsCount = ReservationExtension::where('status', 'menunggu')->count();
-
-        // Jadwal Harian
-        $dailySchedules = Reservation::with(['studio', 'user'])
-            ->whereDate('reservation_date', $selectedDate)
-            ->orderBy('start_time')
-            ->get();
 
         // Permintaan Perpanjangan Tertunda Terbaru
         $latestPendingExtension = ReservationExtension::with(['reservation.studio', 'reservation.user'])
@@ -67,23 +66,22 @@ class AdminDashboardController extends Controller
             ->latest()
             ->first();
 
-        // Akses Cepat Stats
-        $activeStudiosCount = Studio::where('status', 'aktif')->count();
-        $totalUsersCount = User::count();
-
-        $formattedDate = $parsedDate->translatedFormat('d F Y');
+        // Variabel penunjang view
+        $dailySchedules = $schedules;
+        $reservationsToday = $reservationsCount;
 
         return view('admin.dashboard', compact(
+            'showAll',
             'selectedDate',
             'formattedDate',
+            'reservationsCount',
             'reservationsToday',
             'bookedHours',
             'receivedPayments',
             'pendingExtensionsCount',
+            'schedules',
             'dailySchedules',
-            'latestPendingExtension',
-            'activeStudiosCount',
-            'totalUsersCount'
+            'latestPendingExtension'
         ));
     }
 }

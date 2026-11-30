@@ -32,20 +32,15 @@ class AdminStudioController extends Controller
 
         $studios = $query->orderBy('name')->paginate(10)->withQueryString();
 
-        $isCreating = $request->has('create');
-        $editingStudio = null;
+        return view('admin.studios.index', compact('studios'));
+    }
 
-        if (! $isCreating) {
-            if ($editId = $request->query('edit')) {
-                $editingStudio = Studio::find($editId);
-            }
-
-            if (! $editingStudio && $studios->isNotEmpty()) {
-                $editingStudio = $studios->first();
-            }
-        }
-
-        return view('admin.studios.index', compact('studios', 'editingStudio', 'isCreating'));
+    /**
+     * Show the form for creating a new studio.
+     */
+    public function create(): View
+    {
+        return view('admin.studios.create');
     }
 
     /**
@@ -91,8 +86,16 @@ class AdminStudioController extends Controller
             'image' => $imagePath,
         ]);
 
-        return redirect()->route('admin.studios.index', ['edit' => $studio->id])
+        return redirect()->route('admin.studios.index')
             ->with('success', "Studio baru {$studio->name} berhasil ditambahkan.");
+    }
+
+    /**
+     * Show the form for editing the specified studio.
+     */
+    public function edit(Studio $studio): View
+    {
+        return view('admin.studios.edit', compact('studio'));
     }
 
     /**
@@ -136,7 +139,7 @@ class AdminStudioController extends Controller
 
         $studio->update($data);
 
-        return redirect()->route('admin.studios.index', ['edit' => $studio->id])
+        return redirect()->route('admin.studios.index')
             ->with('success', "Perubahan data {$studio->name} berhasil disimpan.");
     }
 

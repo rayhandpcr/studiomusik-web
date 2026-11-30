@@ -8,25 +8,54 @@
     .stepper {
         display: flex;
         align-items: center;
-        gap: 12px;
-        font-size: 13px;
-        margin-top: 10px;
+        gap: 10px;
+        margin-top: 12px;
+        flex-wrap: wrap;
     }
 
     .step-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: 'Inter', sans-serif;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: rgba(71, 89, 116, 0.72);
+        transition: all 0.2s ease;
+    }
+
+    .step-badge {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(71, 89, 116, 0.12);
         color: #475974;
-        font-weight: 400;
-        transition: color 0.2s ease, font-weight 0.2s ease;
+        transition: all 0.2s ease;
     }
 
     .step-item.active {
         color: #1C3562 !important;
+    }
+
+    .step-item.active .step-text {
         font-weight: 600 !important;
+        color: #1C3562 !important;
+    }
+
+    .step-item.active .step-badge {
+        background: #1C3562 !important;
+        color: #F9FAFC !important;
     }
 
     .step-arrow {
-        color: rgba(71, 89, 116, 0.4);
-        font-size: 12px;
+        color: rgba(71, 89, 116, 0.45);
+        font-size: 13px;
+        user-select: none;
     }
 
     /* Grid Form 2 Kolom (1.7fr 1fr) */
@@ -432,11 +461,20 @@
 
     <!-- Indikator Langkah (Stepper) -->
     <div class="stepper">
-        <span class="step-item active" id="step1">1. Pilih jadwal</span>
+        <div class="step-item active" id="step1">
+            <span class="step-badge">1</span>
+            <span class="step-text">Pilih jadwal</span>
+        </div>
         <span class="step-arrow">&rarr;</span>
-        <span class="step-item" id="step2">2. Konfirmasi</span>
+        <div class="step-item" id="step2">
+            <span class="step-badge">2</span>
+            <span class="step-text">Konfirmasi</span>
+        </div>
         <span class="step-arrow">&rarr;</span>
-        <span class="step-item" id="step3">3. Pembayaran</span>
+        <div class="step-item" id="step3">
+            <span class="step-badge">3</span>
+            <span class="step-text">Pembayaran</span>
+        </div>
     </div>
 </div>
 

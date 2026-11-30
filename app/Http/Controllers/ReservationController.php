@@ -259,6 +259,19 @@ class ReservationController extends Controller
             'send_at' => now(),
         ]);
 
+        // Notifikasi ke seluruh admin
+        foreach (\App\Models\User::where('role', 'admin')->get() as $adminUser) {
+            CustomerNotification::create([
+                'user_id' => $adminUser->id,
+                'reservation_id' => $reservation->id,
+                'title' => "Reservasi baru ({$bookingCode})",
+                'message' => "Pelanggan {$user->name} membuat reservasi {$bookingCode} ({$studio->name}) pada {$dateFormatted} jam {$startTimeFormatted}–{$endTimeFormatted} senilai Rp" . number_format($totalPrice, 0, ',', '.') . ".",
+                'type' => 'new_reservation',
+                'is_read' => false,
+                'send_at' => now(),
+            ]);
+        }
+
         return redirect()->route('dashboard')
             ->with('success', "Reservasi berhasil dibuat dengan kode {$bookingCode}! Silakan lakukan pembayaran.");
     }
@@ -361,6 +374,19 @@ class ReservationController extends Controller
             'is_read' => false,
             'send_at' => now(),
         ]);
+
+        // Notifikasi ke seluruh admin
+        foreach (\App\Models\User::where('role', 'admin')->get() as $adminUser) {
+            CustomerNotification::create([
+                'user_id' => $adminUser->id,
+                'reservation_id' => $reservation->id,
+                'title' => "Pembayaran diterima ({$reservation->booking_code})",
+                'message' => "Pelanggan {$user->name} telah membayar Rp" . number_format($reservation->total_price, 0, ',', '.') . " untuk reservasi {$reservation->booking_code} ({$reservation->studio?->name}).",
+                'type' => 'payment_received',
+                'is_read' => false,
+                'send_at' => now(),
+            ]);
+        }
 
         return redirect()->route('reservations.show', $reservation)
             ->with('success', "Pembayaran untuk reservasi {$reservation->booking_code} berhasil dikonfirmasi! Jadwal latihanmu telah aktif.");

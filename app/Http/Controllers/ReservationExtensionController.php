@@ -259,6 +259,19 @@ class ReservationExtensionController extends Controller
             'send_at' => now(),
         ]);
 
+        // Notifikasi ke seluruh admin
+        foreach (\App\Models\User::where('role', 'admin')->get() as $adminUser) {
+            CustomerNotification::create([
+                'user_id' => $adminUser->id,
+                'reservation_id' => $reservation->id,
+                'title' => "Pengajuan perpanjangan baru ({$reservation->booking_code})",
+                'message' => "Pelanggan {$user->name} mengajukan perpanjangan +{$extraHours} jam untuk reservasi {$reservation->booking_code} di {$reservation->studio?->name}.",
+                'type' => 'extension_requested',
+                'is_read' => false,
+                'send_at' => now(),
+            ]);
+        }
+
         return redirect()->route('reservations.index')
             ->with('success', "Pengajuan perpanjangan +{$extraHours} jam untuk reservasi {$reservation->booking_code} berhasil dikirim! Menunggu persetujuan admin.");
     }

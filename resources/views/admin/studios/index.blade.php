@@ -473,7 +473,7 @@
         </form>
 
         <!-- Tombol Tambah Studio Baru -->
-        <a href="{{ route('admin.studios.index', ['create' => 1]) }}#form-studio" class="btn-add-primary">
+        <a href="{{ route('admin.studios.create') }}" class="btn-add-primary">
             + Tambah studio
         </a>
     </div>
@@ -500,7 +500,7 @@
                     </tr>
                 @else
                     @foreach ($studios as $s)
-                        <tr class="{{ (!$isCreating && $editingStudio && $editingStudio->id === $s->id) ? 'selected-studio' : '' }}">
+                        <tr>
                             <td style="font-weight: 600;">{{ $s->name }}</td>
                             <td>Rp{{ number_format($s->price_per_hour, 0, ',', '.') }}</td>
                             <td>{{ $s->capacity }}</td>
@@ -513,7 +513,7 @@
                                 @endif
                             </td>
                             <td>
-                                <a href="{{ route('admin.studios.index', ['edit' => $s->id]) }}#form-studio" class="link-action">
+                                <a href="{{ route('admin.studios.edit', $s) }}" class="link-action">
                                     Ubah
                                 </a>
                                 <span class="action-divider">/</span>
@@ -566,165 +566,4 @@
         @endif
     </div>
 </div>
-
-<!-- ================= KARTU 2: FORM TAMBAH / UBAH STUDIO ================= -->
-<div class="studio-card" id="form-studio">
-    <h2 class="card-title-serif font-serif">
-        @if ($isCreating)
-            Form tambah studio
-        @elseif ($editingStudio)
-            Form ubah studio &middot; {{ $editingStudio->name }}
-        @else
-            Form studio
-        @endif
-    </h2>
-
-    @php
-        $formAction = $isCreating
-            ? route('admin.studios.store')
-            : ($editingStudio ? route('admin.studios.update', $editingStudio->id) : '#');
-    @endphp
-
-    <form method="POST" action="{{ $formAction }}" enctype="multipart/form-data">
-        @csrf
-        @if (!$isCreating && $editingStudio)
-            @method('PUT')
-        @endif
-
-        <div class="studio-form-grid">
-            <!-- Kolom Kiri: Foto Studio -->
-            <div class="photo-col">
-                <div class="photo-preview-box" id="photoPreviewBox">
-                    @if (!$isCreating && $editingStudio && $editingStudio->image)
-                        <img src="{{ asset($editingStudio->image) }}" alt="{{ $editingStudio->name }}" class="photo-preview-img" id="photoPreviewImg">
-                    @else
-                        <div class="photo-placeholder" id="photoPlaceholder">
-                            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
-                            </svg>
-                            <span>Belum ada foto studio</span>
-                        </div>
-                        <img src="" alt="" class="photo-preview-img" id="photoPreviewImg" style="display: none;">
-                    @endif
-                </div>
-
-                <input type="file" name="image" id="studioImageInput" accept="image/jpeg,image/png,image/jpg" style="display: none;" onchange="previewStudioPhoto(this)">
-
-                <button type="button" class="btn-upload-trigger" onclick="document.getElementById('studioImageInput').click()">
-                    Unggah / ganti foto
-                </button>
-                <div class="photo-hint">JPG atau PNG &middot; maksimal 5 MB</div>
-                @error('image')
-                    <span style="color: #B91C1C; font-size: 11.5px; text-align: center; margin-top: 4px;">{{ $message }}</span>
-                @enderror
-            </div>
-
-            <!-- Kolom Kanan: Detail Input -->
-            <div class="fields-col">
-                <!-- Baris 1: Nama Studio & Tarif per Jam -->
-                <div class="form-grid-2">
-                    <div class="form-group">
-                        <label for="studioName" class="form-label">Nama studio</label>
-                        <input type="text" id="studioName" name="name" value="{{ old('name', $isCreating ? '' : $editingStudio?->name) }}" class="form-control" required placeholder="Contoh: Studio A">
-                        @error('name')
-                            <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    <div class="form-group">
-                        <label for="studioPrice" class="form-label">Tarif per jam</label>
-                        <input type="text" id="studioPrice" name="price_per_hour" value="{{ old('price_per_hour', $isCreating ? '70000' : ($editingStudio ? (int)$editingStudio->price_per_hour : '70000')) }}" class="form-control" required placeholder="Contoh: 70000">
-                        @error('price_per_hour')
-                            <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                        @enderror
-                    </div>
-                </div>
-
-                <!-- Baris 2: Kapasitas, Luas, Status -->
-                <div class="form-grid-3">
-                    <div class="form-group">
-                        <label for="studioCapacity" class="form-label">Kapasitas</label>
-                        <input type="text" id="studioCapacity" name="capacity" value="{{ old('capacity', $isCreating ? '4–6 orang' : $editingStudio?->capacity) }}" class="form-control" required placeholder="4–6 orang">
-                        @error('capacity')
-                            <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    <div class="form-group">
-                        <label for="studioArea" class="form-label">Luas</label>
-                        <input type="text" id="studioArea" name="area" value="{{ old('area', $isCreating ? '24 m²' : ($editingStudio?->area ?? '24 m²')) }}" class="form-control" placeholder="24 m²">
-                        @error('area')
-                            <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                        @enderror
-                    </div>
-
-                    <div class="form-group">
-                        <label for="studioStatus" class="form-label">Status</label>
-                        <select id="studioStatus" name="status" class="form-control" required>
-                            <option value="aktif" {{ old('status', $isCreating ? 'aktif' : $editingStudio?->status) === 'aktif' ? 'selected' : '' }}>Aktif</option>
-                            <option value="nonaktif" {{ old('status', $isCreating ? 'aktif' : $editingStudio?->status) === 'nonaktif' ? 'selected' : '' }}>Nonaktif</option>
-                        </select>
-                        @error('status')
-                            <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                        @enderror
-                    </div>
-                </div>
-
-                <!-- Baris 3: Peralatan & Fasilitas -->
-                <div class="form-group">
-                    <label for="studioFacilities" class="form-label">Peralatan &amp; fasilitas</label>
-                    <textarea id="studioFacilities" name="facilities" rows="3" class="form-control textarea-control" placeholder="AC, 2 mic, 3 speaker, 1 gitar listrik, 1 gitar bass, 1 keyboard, 1 drum">{{ old('facilities', $isCreating ? 'AC, 2 mic, 3 speaker, 1 gitar listrik, 1 gitar bass, 1 keyboard, 1 drum' : ($editingStudio?->facilities ?? $editingStudio?->description)) }}</textarea>
-                    @error('facilities')
-                        <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <!-- Baris 4: Jam Operasional -->
-                <div class="form-group">
-                    <label for="studioHours" class="form-label">Jam operasional</label>
-                    <input type="text" id="studioHours" name="operational_hours" value="{{ old('operational_hours', $isCreating ? 'Setiap hari · 09.00–23.59' : ($editingStudio?->operational_hours ?? 'Setiap hari · 09.00–23.59')) }}" class="form-control" placeholder="Setiap hari · 09.00–23.59">
-                    @error('operational_hours')
-                        <span style="color: #B91C1C; font-size: 11.5px;">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="rate-note-box">
-                    Perubahan tarif hanya berlaku untuk reservasi baru, bukan reservasi yang sudah dikonfirmasi.
-                </div>
-
-                <!-- Baris Tombol -->
-                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
-                    <button type="submit" class="btn-submit-primary">
-                        {{ $isCreating ? 'Simpan studio' : 'Simpan perubahan' }}
-                    </button>
-                    <a href="{{ route('admin.studios.index') }}" class="btn-cancel-outline">
-                        Batal
-                    </a>
-                </div>
-            </div>
-        </div>
-    </form>
-</div>
-@endsection
-
-@section('page_js')
-<script>
-    function previewStudioPhoto(input) {
-        if (input.files && input.files[0]) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = document.getElementById('photoPreviewImg');
-                const placeholder = document.getElementById('photoPlaceholder');
-                if (img) {
-                    img.src = e.target.result;
-                    img.style.display = 'block';
-                }
-                if (placeholder) {
-                    placeholder.style.display = 'none';
-                }
-            };
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-</script>
 @endsection

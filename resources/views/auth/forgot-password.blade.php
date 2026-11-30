@@ -329,8 +329,8 @@
             </a>
             <nav class="nav-links">
                 <a href="{{ route('landing') }}">Beranda</a>
-                <a href="{{ url('/#studio-tarif') }}">Studio &amp; tarif</a>
                 <a href="{{ url('/#fasilitas') }}">Fasilitas</a>
+                <a href="{{ url('/#studio') }}">Studio &amp; tarif</a>
                 <a href="{{ url('/#kontak') }}">Kontak</a>
                 <a href="{{ route('login') }}">Masuk</a>
                 <a href="{{ route('register') }}" class="btn-nav">Daftar</a>

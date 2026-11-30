@@ -320,7 +320,18 @@
         return $dt->day . ' ' . $monthName . ' ' . $dt->year;
     };
 
-    $firstName = explode(' ', auth()->user()->name)[0];
+    $hour = now('Asia/Jakarta')->hour;
+    if ($hour >= 4 && $hour < 11) {
+        $greeting = 'Selamat pagi';
+    } elseif ($hour >= 11 && $hour < 15) {
+        $greeting = 'Selamat siang';
+    } elseif ($hour >= 15 && $hour < 18) {
+        $greeting = 'Selamat sore';
+    } else {
+        $greeting = 'Selamat malam';
+    }
+
+    $customerFirstName = ucfirst(explode(' ', auth()->user()->name)[0]);
 @endphp
 
 <!-- ================= 1. HEADER HALAMAN ================= -->
@@ -328,7 +339,7 @@
     <div class="page-eyebrow">Pelanggan / desktop</div>
     <h1 class="page-h1 font-serif">Dashboard pelanggan</h1>
     <p class="page-subtitle">
-        Halo, {{ $firstName }}. Berikut ringkasan aktivitas dan jadwal latihanmu.
+        <span id="dynamicGreeting">{{ $greeting }}</span>, {{ $customerFirstName }}. Berikut ringkasan aktivitas dan jadwal latihanmu.
     </p>
 </div>
 
@@ -458,8 +469,18 @@
 
 <!-- ================= 4. BARIS 3: KARTU LEBAR PENUH (Reservasi Terbaru) ================= -->
 <div class="table-card" id="reservasi-terbaru">
-    <h2 class="card-h2 font-serif">Reservasi terbaru</h2>
-    <div class="card-sub">Daftar riwayat pemesanan studio musikmu</div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
+        <div>
+            <h2 class="card-h2 font-serif" style="margin-bottom: 2px;">Reservasi terbaru</h2>
+            <div class="card-sub">Daftar riwayat pemesanan studio musikmu</div>
+        </div>
+        <a href="{{ route('reservations.index') }}" class="btn-header-action">
+            <span>Lihat semua</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+        </a>
+    </div>
 
     @if ($reservations->isEmpty())
         <div style="text-align: center; padding: 40px 16px;">
@@ -593,4 +614,24 @@
         </div>
     @endif
 </div>
+@endsection
+
+@section('page_js')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const greetingEl = document.getElementById('dynamicGreeting');
+        if (greetingEl) {
+            const currentHour = new Date().getHours();
+            let dynamicGreet = 'Selamat malam';
+            if (currentHour >= 4 && currentHour < 11) {
+                dynamicGreet = 'Selamat pagi';
+            } else if (currentHour >= 11 && currentHour < 15) {
+                dynamicGreet = 'Selamat siang';
+            } else if (currentHour >= 15 && currentHour < 18) {
+                dynamicGreet = 'Selamat sore';
+            }
+            greetingEl.textContent = dynamicGreet;
+        }
+    });
+</script>
 @endsection
