@@ -353,15 +353,25 @@
 
 @section('content')
 <!-- Header Halaman -->
-<div class="ext-header">
-    <div class="ext-eyebrow">Admin / desktop</div>
-    <h1 class="ext-h1 font-serif">Permintaan perpanjangan</h1>
-    <p class="ext-sub">Periksa ketersediaan jam tambahan sebelum menyetujui atau menolak pengajuan.</p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Admin / Desktop / Kelola Perpanjangan</div>
+            <h1 class="ext-h1 font-serif">Kelola Perpanjangan</h1>
+            <p class="page-subtitle">Periksa ketersediaan jam tambahan sebelum menyetujui atau menolak pengajuan.</p>
+        </div>
+    </div>
 </div>
 
 <!-- ================= KARTU 1: ANTREAN PERMINTAAN ================= -->
 <div class="admin-card">
-    <h2 class="card-title-serif font-serif">Antrean permintaan</h2>
+    <h2 class="card-title-serif font-serif">Antrean Permintaan</h2>
 
     <!-- Baris Filter 2 Kolom -->
     <form method="GET" action="{{ route('admin.extensions.index') }}" class="filter-grid-2">
@@ -537,7 +547,7 @@
 
         <!-- Kartu Kanan: Cek Bentrok & Keputusan -->
         <div class="admin-card">
-            <h2 class="card-title-serif font-serif" style="margin-bottom: 8px;">Cek bentrok &amp; keputusan</h2>
+            <h2 class="card-title-serif font-serif" style="margin-bottom: 8px;">Cek Bentrok &amp; Keputusan</h2>
 
             <!-- Tombol Cek Ulang Ketersediaan via AJAX -->
             <button type="button" id="btnRecheck" class="btn-outline-check">
@@ -608,7 +618,7 @@
     <div class="card-warning-conflict">
         <div class="warning-header-row">
             <h2 class="card-title-serif font-serif" style="margin-bottom: 0; color: #B91C1C;">
-                Informasi penting!!!
+                Informasi Penting!!!
             </h2>
             <span class="pill-badge badge-cancelled">
                 Bentrok &middot; alternatif tambah {{ $altHours }} jam

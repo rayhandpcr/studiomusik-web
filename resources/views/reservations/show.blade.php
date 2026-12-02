@@ -12,11 +12,12 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 9px 16px;
+        padding: 8px 15px;
         background: #FFFFFF;
-        border: 1px solid rgba(71, 89, 116, 0.28);
+        border: 1px solid rgba(71, 89, 116, 0.26);
         border-radius: 8px;
         color: #1C3562;
+        font-family: 'Inter', sans-serif;
         font-size: 13px;
         font-weight: 500;
         text-decoration: none;
@@ -32,11 +33,12 @@
     }
 
     .back-btn-pill svg {
-        width: 16px;
-        height: 16px;
+        width: 15px;
+        height: 15px;
         stroke: currentColor;
         stroke-width: 2;
         transition: transform 0.2s ease;
+        flex-shrink: 0;
     }
 
     .back-btn-pill:hover svg {
@@ -285,12 +287,22 @@
 </div>
 
 <!-- ================= 1. HEADER HALAMAN ================= -->
-<div class="show-page-header">
-    <div class="show-eyebrow">Pelanggan / desktop / detail reservasi</div>
-    <h1 class="show-h1">Detail reservasi {{ $reservation->booking_code }}</h1>
-    <p class="show-sub">
-        Rincian pesanan studio, pembayaran, dan pengajuan perpanjangan waktu.
-    </p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Pelanggan / Desktop / Detail Reservasi</div>
+            <h1 class="show-h1">Detail Reservasi {{ $reservation->booking_code }}</h1>
+            <p class="page-subtitle">
+                Rincian pesanan studio, pembayaran, dan pengajuan perpanjangan waktu.
+            </p>
+        </div>
+    </div>
 </div>
 
 <!-- ================= 2. GRID 2 KOLOM ATAS (1.4fr 1fr) ================= -->
@@ -298,7 +310,7 @@
     <!-- ================= KARTU KIRI: DETAIL PESANAN ================= -->
     <div class="show-card">
         <div class="show-card-header">
-            <h2 class="show-card-title">Detail pesanan</h2>
+            <h2 class="show-card-title">Detail Pesanan</h2>
             <span class="badge {{ $badgeRes }}">
                 {{ ucfirst($reservation->status_label) }}
             </span>
@@ -349,7 +361,7 @@
     <!-- ================= KARTU KANAN: RINCIAN BIAYA ================= -->
     <div class="show-card">
         <div class="show-card-header">
-            <h2 class="show-card-title">Rincian biaya</h2>
+            <h2 class="show-card-title">Rincian Biaya</h2>
             <span class="badge {{ $badgePay }}">
                 {{ ucfirst($reservation->payment_label) }}
             </span>
@@ -422,7 +434,7 @@
 
 <!-- ================= 3. KARTU BAWAH LEBAR PENUH: RINCIAN PERPANJANGAN WAKTU ================= -->
 <div class="show-card-bottom">
-    <h2 class="show-card-title">Rincian perpanjangan waktu</h2>
+    <h2 class="show-card-title">Rincian Perpanjangan Waktu</h2>
 
     @if ($hasExtensions)
         <div class="ext-table-wrap">

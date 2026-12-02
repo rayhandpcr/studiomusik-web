@@ -13,11 +13,12 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 9px 16px;
+        padding: 8px 15px;
         background: #FFFFFF;
-        border: 1px solid rgba(71, 89, 116, 0.28);
+        border: 1px solid rgba(71, 89, 116, 0.26);
         border-radius: 8px;
         color: #1C3562;
+        font-family: 'Inter', sans-serif;
         font-size: 13px;
         font-weight: 500;
         text-decoration: none;
@@ -33,11 +34,12 @@
     }
 
     .pay-back-pill svg {
-        width: 16px;
-        height: 16px;
+        width: 15px;
+        height: 15px;
         stroke: currentColor;
         stroke-width: 2;
         transition: transform 0.2s ease;
+        flex-shrink: 0;
     }
 
     .pay-back-pill:hover svg {
@@ -345,17 +347,27 @@
 </div>
 
 <!-- Header Halaman -->
-<div class="pay-header">
-    <div class="pay-eyebrow">Pelanggan / desktop / pembayaran</div>
-    <h1 class="pay-h1 font-serif">Pembayaran reservasi {{ $reservation->booking_code }}</h1>
-    <p class="pay-sub">Selesaikan pembayaran untuk mengonfirmasi jadwal sesi latihanmu.</p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Pelanggan / Desktop / Pembayaran</div>
+            <h1 class="pay-h1 font-serif">Pembayaran Reservasi {{ $reservation->booking_code }}</h1>
+            <p class="page-subtitle">Selesaikan pembayaran untuk mengonfirmasi jadwal sesi latihanmu.</p>
+        </div>
+    </div>
 </div>
 
 <!-- Grid 2 Kolom -->
 <div class="pay-grid">
     <!-- ================= KARTU KIRI: PILIHAN METODE & KONFIRMASI ================= -->
     <div class="pay-card">
-        <h2 class="pay-card-title font-serif">Metode &amp; konfirmasi pembayaran</h2>
+        <h2 class="pay-card-title font-serif">Metode &amp; Konfirmasi Pembayaran</h2>
 
         <form method="POST" action="{{ route('reservations.pay', $reservation->id) }}" enctype="multipart/form-data">
             @csrf
@@ -431,7 +443,7 @@
 
     <!-- ================= KARTU KANAN: RINGKASAN TAGIHAN ================= -->
     <div class="pay-card">
-        <h2 class="pay-card-title font-serif">Ringkasan tagihan</h2>
+        <h2 class="pay-card-title font-serif">Ringkasan Tagihan</h2>
 
         <div class="bill-header-row">
             <div>

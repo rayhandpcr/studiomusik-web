@@ -144,6 +144,12 @@
         border-radius: 10px;
         box-shadow: 0 1px 3px rgba(28, 53, 98, 0.06);
         padding: 18px 20px;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(28, 53, 98, 0.07);
     }
 
     .stat-label {
@@ -317,17 +323,27 @@
 
 @section('content')
 <!-- Header & Filter Tanggal -->
-<div class="dash-header-wrap">
-    <div>
-        <div class="dash-eyebrow">Admin / desktop</div>
-        <h1 class="dash-h1 font-serif">Dashboard admin</h1>
-        <p class="dash-sub">
-            {{ $showAll ? 'Ringkasan operasional dan seluruh jadwal studio dari waktu ke waktu.' : 'Ringkasan operasional dan jadwal studio pada tanggal yang dipilih.' }}
-        </p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Admin / Desktop</div>
+            <h1 class="dash-h1 font-serif">Dashboard Admin</h1>
+            <p class="page-subtitle">
+                {{ $showAll ? 'Ringkasan operasional dan seluruh jadwal studio dari waktu ke waktu.' : 'Ringkasan operasional dan jadwal studio pada tanggal yang dipilih.' }}
+            </p>
+        </div>
     </div>
 
     <!-- Form Filter Tanggal & Tombol Semua Reservasi -->
-    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+    <div class="page-header-actions">
         <form method="GET" action="{{ route('admin.dashboard') }}" class="date-filter-form" style="margin: 0;">
             <label for="dateInput" class="date-filter-label">Tanggal jadwal</label>
             <input type="date" id="dateInput" name="date" value="{{ $selectedDate }}" class="date-input-field">
@@ -373,7 +389,7 @@
 <div class="table-container-card">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
         @if ($showAll)
-            <h2 class="card-header-serif font-serif" style="margin-bottom: 0;">Semua jadwal reservasi</h2>
+            <h2 class="card-header-serif font-serif" style="margin-bottom: 0;">Semua Jadwal Reservasi</h2>
             <a href="{{ route('admin.reservations.index') }}" class="btn-header-action">
                 <span>Kelola semua</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -381,7 +397,7 @@
                 </svg>
             </a>
         @else
-            <h2 class="card-header-serif font-serif" style="margin-bottom: 0;">Jadwal harian &middot; {{ $formattedDate }}</h2>
+            <h2 class="card-header-serif font-serif" style="margin-bottom: 0;">Jadwal Harian &middot; {{ $formattedDate }}</h2>
             <a href="{{ route('admin.reservations.index', ['date' => $selectedDate]) }}" class="btn-header-action">
                 <span>Kelola reservasi</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -452,7 +468,7 @@
     <!-- Kartu: Perlu Ditinjau -->
     <div class="admin-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <h2 class="card-header-serif font-serif" style="margin-bottom: 0;">Perlu ditinjau</h2>
+            <h2 class="card-header-serif font-serif" style="margin-bottom: 0;">Perlu Ditinjau</h2>
             <span class="badge-pill badge-pending">{{ $pendingExtensionsCount }} permintaan perpanjangan</span>
         </div>
 

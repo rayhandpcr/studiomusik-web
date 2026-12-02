@@ -406,17 +406,33 @@
 
 @section('content')
 <!-- Header Halaman -->
-<div class="res-header">
-    <div class="res-eyebrow">Admin / desktop</div>
-    <h1 class="res-h1 font-serif">Kelola reservasi</h1>
-    <p class="res-sub">Tinjau jadwal, verifikasi pembayaran, dan ubah data reservasi pelanggan.</p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Admin / Desktop / Kelola Reservasi</div>
+            <h1 class="res-h1 font-serif">Kelola Reservasi</h1>
+            <p class="page-subtitle">Tinjau jadwal, verifikasi pembayaran, dan ubah data reservasi pelanggan.</p>
+        </div>
+    </div>
+
+    <div class="page-header-actions">
+        <a href="{{ route('admin.reservations.create') }}" class="btn-add-primary">
+            + Tambah Reservasi
+        </a>
+    </div>
 </div>
 
 <!-- ================= KARTU 1: DAFTAR RESERVASI ================= -->
 <div class="admin-card">
-    <h2 class="card-title-serif font-serif">Daftar reservasi</h2>
+    <h2 class="card-title-serif font-serif">Daftar Reservasi</h2>
 
-    <!-- Baris Filter & Tombol Tambah Reservasi -->
+    <!-- Baris Filter -->
     <form method="GET" action="{{ route('admin.reservations.index') }}" class="filter-grid-row">
         <!-- Input Cari -->
         <div class="filter-col">
@@ -442,12 +458,9 @@
             </select>
         </div>
 
-        <!-- Tombol Filter & Tambah -->
+        <!-- Tombol Filter -->
         <div style="display: flex; gap: 8px;">
-            <button type="submit" class="btn-outline-primary" style="height: 38px;">Terapkan</button>
-            <a href="{{ route('admin.reservations.create') }}" class="btn-add-primary">
-                + Reservasi
-            </a>
+            <button type="submit" class="btn-outline-primary" style="height: 42px;">Terapkan</button>
         </div>
     </form>
 

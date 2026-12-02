@@ -50,11 +50,16 @@
 
         /* Navbar & Active Indicator */
         .navbar {
-            border-bottom: 1px solid rgba(71, 89, 116, 0.16);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 1px solid rgba(71, 89, 116, 0.14);
             height: 74px;
             display: flex;
             align-items: center;
-            background: rgba(249, 250, 252, 0.95);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         .navbar-inner {
@@ -209,6 +214,17 @@
         }
 
         /* Form Card */
+        @keyframes authFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .card {
             background: #FFFFFF;
             border: 1px solid rgba(71, 89, 116, 0.18);
@@ -216,6 +232,7 @@
             padding: 28px 34px;
             width: 100%;
             box-shadow: 0 4px 16px rgba(28, 53, 98, 0.06);
+            animation: authFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .eyebrow {
@@ -421,6 +438,32 @@
                 display: none;
             }
         }
+
+        .btn-submit,
+        .btn-back,
+        .btn-nav-active {
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-submit:active,
+        .btn-back:active,
+        .btn-nav-active:active {
+            transform: scale(0.985);
+        }
+
+        .btn-back:hover svg {
+            transform: translateX(-3px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 
@@ -476,10 +519,18 @@
                         satu tempat.</p>
                 </div>
 
-                <div class="card">
-                    <p class="eyebrow">Publik / desktop</p>
-                    <h2 class="card-title font-serif">Buat akun baru</h2>
-                    <p class="card-sub">Daftar untuk mulai menjadwalkan sesi latihanmu.</p>
+                <div>
+                    <a href="{{ route('landing') }}" class="btn-back">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                        <span>Kembali ke beranda</span>
+                    </a>
+
+                    <div class="card">
+                        <p class="eyebrow">Publik / Desktop</p>
+                        <h2 class="card-title font-serif">Buat Akun Baru</h2>
+                        <p class="card-sub">Daftar untuk mulai menjadwalkan sesi latihanmu.</p>
 
                     <form method="POST" action="{{ route('register') }}">
                         @csrf
@@ -551,9 +602,9 @@
 
                     <div class="card-foot">
                         <span>Sudah punya akun?<a href="{{ route('login') }}" class="login-link">Masuk</a></span>
-                        <a href="{{ route('landing') }}">&larr; Kembali ke beranda</a>
                     </div>
                 </div>
+            </div>
             </div>
         </div>
     </main>

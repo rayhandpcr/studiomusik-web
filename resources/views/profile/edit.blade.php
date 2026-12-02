@@ -38,11 +38,13 @@
     }
 
     .profile-card {
+        width: 100%;
+        box-sizing: border-box;
         background: #FFFFFF;
         border: 1px solid rgba(71, 89, 116, 0.18);
-        box-shadow: 0 1px 3px rgba(28, 53, 98, 0.05);
+        box-shadow: 0 1px 3px rgba(28, 53, 98, 0.06);
         border-radius: 10px;
-        padding: 24px;
+        padding: 24px 28px;
     }
 
     .profile-card-title {
@@ -121,12 +123,14 @@
 
     .input-field {
         width: 100%;
+        box-sizing: border-box;
+        height: 42px;
         background: #FFFFFF;
         border: 1px solid rgba(71, 89, 116, 0.28);
-        border-radius: 7px;
-        padding: 10px 14px;
+        border-radius: 8px;
+        padding: 0 14px;
         color: #1C3562;
-        font-size: 13px;
+        font-size: 13.5px;
         outline: none;
         transition: border-color 0.15s ease;
     }
@@ -194,17 +198,27 @@
 
 @section('content')
 <!-- Header Halaman -->
-<div class="profile-header">
-    <div class="profile-eyebrow">Pelanggan / desktop / pengaturan akun</div>
-    <h1 class="profile-h1 font-serif">Pengaturan akun</h1>
-    <p class="profile-sub">Kelola informasi data diri dan keamanan kata sandi akunmu.</p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M20 21a8 8 0 1 0-16 0" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Pelanggan / Desktop / Pengaturan Akun</div>
+            <h1 class="profile-h1 font-serif">Pengaturan Akun</h1>
+            <p class="page-subtitle">Kelola informasi data diri dan keamanan kata sandi akunmu.</p>
+        </div>
+    </div>
 </div>
 
 <!-- Grid 2 Kolom -->
 <div class="profile-grid">
     <!-- ================= KARTU KIRI: DATA DIRI ================= -->
     <div class="profile-card">
-        <h2 class="profile-card-title font-serif">Informasi data diri</h2>
+        <h2 class="profile-card-title font-serif">Informasi Data Diri</h2>
 
         <!-- Ringkasan Avatar & Identitas -->
         <div class="user-overview-box">
@@ -263,7 +277,7 @@
 
     <!-- ================= KARTU KANAN: UBAH KATA SANDI ================= -->
     <div class="profile-card">
-        <h2 class="profile-card-title font-serif">Ubah kata sandi</h2>
+        <h2 class="profile-card-title font-serif">Ubah Kata Sandi</h2>
 
         <form method="POST" action="{{ route('profile.password') }}">
             @csrf

@@ -422,27 +422,35 @@
 @endphp
 
 <!-- ================= 1. HEADER HALAMAN ================= -->
-<div class="res-header-row">
-    <div>
-        <div class="page-eyebrow">Pelanggan / desktop</div>
-        <h1 class="page-h1 font-serif">Reservasi saya</h1>
-        <p class="page-subtitle">
-            Kelola jadwal latihan, pantau status pembayaran, dan ajukan perpanjangan jam studio musikmu.
-        </p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Pelanggan / Desktop / Reservasi Saya</div>
+            <h1 class="page-h1 font-serif">Reservasi Saya</h1>
+            <p class="page-subtitle">
+                Kelola jadwal latihan, pantau status pembayaran, dan ajukan perpanjangan jam studio musikmu.
+            </p>
+        </div>
     </div>
 
-    <div class="res-actions-top">
+    <div class="page-header-actions">
         <a href="{{ route('extensions.create') }}" class="btn-dark">
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
             </svg>
-            Ajukan perpanjangan
+            Ajukan Perpanjangan
         </a>
         <a href="{{ route('reservations.create') }}" class="btn-amber">
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
             </svg>
-            Reservasi baru
+            Reservasi Baru
         </a>
     </div>
 </div>

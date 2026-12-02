@@ -228,10 +228,20 @@
 
 @section('content')
 <!-- Header Halaman -->
-<div class="notif-header">
-    <div class="notif-eyebrow">Admin / desktop</div>
-    <h1 class="notif-h1 font-serif">Notifikasi admin</h1>
-    <p class="notif-sub">Pemberitahuan operasional, reservasi baru, pembayaran, dan permintaan perpanjangan.</p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Admin / Desktop / Notifikasi Admin</div>
+            <h1 class="notif-h1 font-serif">Notifikasi Admin</h1>
+            <p class="page-subtitle">Pemberitahuan operasional, reservasi baru, pembayaran, dan permintaan perpanjangan.</p>
+        </div>
+    </div>
 </div>
 
 <!-- Baris Filter & Aksi -->

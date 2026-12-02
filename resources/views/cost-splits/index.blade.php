@@ -343,10 +343,21 @@
 
 @section('content')
 <!-- Header Halaman -->
-<div class="cost-header">
-    <div class="cost-eyebrow">Pelanggan / desktop</div>
-    <h1 class="cost-h1 font-serif">Pembagian biaya</h1>
-    <p class="cost-sub">Catat kontribusi anggota band dan pantau biaya yang sudah terkumpul.</p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Pelanggan / Desktop / Pembagian Biaya</div>
+            <h1 class="cost-h1 font-serif">Pembagian Biaya</h1>
+            <p class="page-subtitle">Catat kontribusi anggota band dan pantau biaya yang sudah terkumpul.</p>
+        </div>
+    </div>
 </div>
 
 <!-- ================= BARIS 1: GRID 2 KOLOM ================= -->
@@ -357,7 +368,7 @@
             @if ($selectedReservation)
                 Reservasi {{ $selectedReservation->booking_code }}
             @else
-                Pilih reservasi
+                Pilih Reservasi
             @endif
         </h2>
 
@@ -405,7 +416,7 @@
 
     <!-- Kartu Kanan: Kontribusi Anggota -->
     <div class="cost-card">
-        <h2 class="cost-card-h2 font-serif">Kontribusi anggota</h2>
+        <h2 class="cost-card-h2 font-serif">Kontribusi Anggota</h2>
 
         <div class="big-progress-val font-serif">
             Rp{{ number_format($collectedAmount, 0, ',', '.') }} / Rp{{ number_format($totalCost, 0, ',', '.') }}
@@ -433,7 +444,7 @@
 
 <!-- ================= BARIS 2: KARTU LEBAR PENUH (Anggota & Kontribusi) ================= -->
 <div class="cost-card" style="margin-bottom: 20px;">
-    <h2 class="cost-card-h2 font-serif">Anggota &amp; kontribusi</h2>
+    <h2 class="cost-card-h2 font-serif">Anggota &amp; Kontribusi</h2>
 
     <div class="member-actions-row">
         <!-- Tombol Bagi Rata -->
@@ -528,7 +539,7 @@
 
 <!-- ================= BARIS 3: KARTU LEBAR PENUH (Tambah atau Ubah Anggota) ================= -->
 <div class="cost-card" id="formMemberCard">
-    <h2 class="cost-card-h2 font-serif" id="formMemberTitle">Tambah atau ubah anggota</h2>
+    <h2 class="cost-card-h2 font-serif" id="formMemberTitle">Tambah atau Ubah Anggota</h2>
 
     <form id="splitMemberForm" method="POST" action="{{ route('cost-splits.store') }}">
         @csrf

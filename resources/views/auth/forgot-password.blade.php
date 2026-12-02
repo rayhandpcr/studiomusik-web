@@ -50,11 +50,16 @@
 
         /* Navbar */
         .navbar {
-            border-bottom: 1px solid rgba(71, 89, 116, 0.16);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 1px solid rgba(71, 89, 116, 0.14);
             height: 74px;
             display: flex;
             align-items: center;
-            background: rgba(249, 250, 252, 0.95);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
         .navbar-inner {
@@ -123,6 +128,44 @@
             color: #1C3562 !important;
         }
 
+        /* Tombol Kembali Modern */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: #FFFFFF;
+            border: 1px solid rgba(71, 89, 116, 0.26);
+            border-radius: 8px;
+            color: #1C3562;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            box-shadow: 0 1px 2px rgba(28, 53, 98, 0.05);
+            transition: all 0.2s ease;
+            margin-bottom: 16px;
+        }
+
+        .btn-back svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-width: 2;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-back:hover {
+            background: rgba(28, 53, 98, 0.05);
+            border-color: #1C3562;
+            color: #1C3562;
+        }
+
+        .btn-back:hover svg {
+            transform: translateX(-2px);
+        }
+
         /* Main Content */
         .main {
             flex: 1;
@@ -170,12 +213,24 @@
         }
 
         /* Card Form */
+        @keyframes authFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .card {
             background: #FFFFFF;
             border: 1px solid rgba(71, 89, 116, 0.18);
             border-radius: 10px;
             padding: 32px;
             box-shadow: 0 4px 16px rgba(28, 53, 98, 0.06);
+            animation: authFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .eyebrow {
@@ -310,6 +365,32 @@
                 gap: 32px;
             }
         }
+
+        .btn-submit,
+        .btn-back,
+        .btn-nav {
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-submit:active,
+        .btn-back:active,
+        .btn-nav:active {
+            transform: scale(0.985);
+        }
+
+        .btn-back:hover svg {
+            transform: translateX(-3px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 
@@ -349,10 +430,18 @@
                     <p class="hero-desc">Atur ulang kata sandi akunmu dengan cepat dan aman untuk melanjutkan reservasi sesi musik.</p>
                 </div>
 
-                <div class="card">
-                    <p class="eyebrow">Publik / desktop</p>
-                    <h2 class="card-title font-serif">Lupa kata sandi?</h2>
-                    <p class="card-sub">Masukkan email akunmu untuk menerima tautan atur ulang kata sandi.</p>
+                <div>
+                    <a href="{{ route('landing') }}" class="btn-back">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                        <span>Kembali ke beranda</span>
+                    </a>
+
+                    <div class="card">
+                        <p class="eyebrow">Publik / Desktop</p>
+                        <h2 class="card-title font-serif">Lupa Kata Sandi?</h2>
+                        <p class="card-sub">Masukkan email akunmu untuk menerima tautan atur ulang kata sandi.</p>
 
                     @if (session('status'))
                         <div style="background: rgba(160, 170, 84, 0.15); border: 1px solid rgba(160, 170, 84, 0.45); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px;">
@@ -363,8 +452,11 @@
                                 <p style="color: #475974; font-size: 12px; margin-bottom: 12px;">
                                     Di server lokal (Laragon), klik tombol di bawah untuk langsung menuju halaman reset:
                                 </p>
-                                <a href="{{ session('reset_link') }}" style="display: inline-block; background: #1C3562; color: #F9FAFC; font-weight: 600; font-size: 13px; padding: 9px 16px; border-radius: 6px; text-decoration: none;">
-                                    Lanjutkan atur ulang kata sandi &rarr;
+                                <a href="{{ session('reset_link') }}" style="display: inline-flex; align-items: center; gap: 6px; background: #1C3562; color: #F9FAFC; font-weight: 600; font-size: 13px; padding: 9px 16px; border-radius: 6px; text-decoration: none;">
+                                    <span>Lanjutkan atur ulang kata sandi</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                                    </svg>
                                 </a>
                             @endif
                         </div>
@@ -387,9 +479,9 @@
 
                     <div class="card-foot">
                         <span>Ingat kata sandimu? <a href="{{ route('login') }}">Masuk</a></span>
-                        <a href="{{ route('landing') }}">&larr; Kembali ke beranda</a>
                     </div>
                 </div>
+            </div>
             </div>
         </div>
     </main>

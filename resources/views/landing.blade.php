@@ -68,12 +68,18 @@
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(249, 250, 252, 0.95);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid rgba(71, 89, 116, 0.16);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(71, 89, 116, 0.14);
             height: 74px;
             display: flex;
             align-items: center;
+            transition: box-shadow 0.25s ease;
+        }
+
+        .navbar.is-scrolled {
+            box-shadow: 0 4px 20px rgba(28, 53, 98, 0.06);
         }
 
         .navbar-inner {
@@ -153,6 +159,17 @@
         }
 
         /* Hero */
+        @keyframes heroFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .hero {
             padding: 64px 0 72px;
         }
@@ -162,6 +179,14 @@
             grid-template-columns: 1fr 1fr;
             gap: 52px;
             align-items: center;
+        }
+
+        .hero-grid > div:first-child {
+            animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .hero-grid > div:last-child {
+            animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
         }
 
         .eyebrow {
@@ -309,6 +334,27 @@
             line-height: 1.55;
         }
 
+        .btn-primary,
+        .btn-secondary,
+        .btn-studio,
+        .btn-nav {
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-primary:hover,
+        .btn-secondary:hover,
+        .btn-studio:hover,
+        .btn-nav:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active,
+        .btn-secondary:active,
+        .btn-studio:active,
+        .btn-nav:active {
+            transform: scale(0.98);
+        }
+
         .fac-item {
             display: flex;
             align-items: center;
@@ -318,11 +364,13 @@
             background: #FFFFFF;
             border: 1px solid rgba(71, 89, 116, 0.18);
             box-shadow: 0 1px 3px rgba(28, 53, 98, 0.04);
-            transition: border-color 0.2s ease;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .fac-item:hover {
-            border-color: #1C3562;
+            transform: translateY(-2px);
+            border-color: rgba(28, 53, 98, 0.32);
+            box-shadow: 0 4px 12px rgba(28, 53, 98, 0.06);
         }
 
         .fac-icon {
@@ -357,12 +405,13 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .studio-card:hover {
-            border-color: #1C3562;
-            box-shadow: 0 4px 12px rgba(28, 53, 98, 0.08);
+            transform: translateY(-4px);
+            border-color: rgba(160, 170, 84, 0.65);
+            box-shadow: 0 12px 28px rgba(28, 53, 98, 0.08);
         }
 
         .studio-img {
@@ -377,6 +426,11 @@
             height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .studio-card:hover .studio-img img {
+            transform: scale(1.035);
         }
 
         .studio-body {
@@ -647,6 +701,35 @@
                 justify-content: flex-start;
             }
         }
+
+        /* Scroll Reveal */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto !important;
+            }
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            [data-reveal] {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
     </style>
 </head>
 
@@ -743,12 +826,12 @@
 
     <section id="fasilitas" class="section">
         <div class="container">
-            <div class="sec-head">
+            <div class="sec-head" data-reveal>
                 <h2 class="sec-title font-serif">Fasilitas di setiap sesi</h2>
             </div>
             <div class="grid-4">
-                @foreach ($facilities as $facility)
-                    <div class="fac-item">
+                @foreach ($facilities as $facIndex => $facility)
+                    <div class="fac-item" data-reveal data-delay="{{ $facIndex * 60 }}">
                         <span class="fac-icon">
                             <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
                                 <circle cx="4" cy="4" r="1.2" />
@@ -771,7 +854,7 @@
 
     <section id="studio" class="studio-sec">
         <div class="container">
-            <div class="sec-head">
+            <div class="sec-head" data-reveal>
                 <h2 class="sec-title font-serif">Pilih studio, atur waktumu</h2>
                 <p class="sec-sub">Tarif per jam, sudah termasuk peralatan standar. Minimal reservasi 1 jam.</p>
             </div>
@@ -785,7 +868,7 @@
                         ];
                         $fallbackUrl = $fallbacks[$index % count($fallbacks)];
                     @endphp
-                    <div class="studio-card">
+                    <div class="studio-card" data-reveal data-delay="{{ $index * 60 }}">
                         <div>
                             <div class="studio-img">
                                 <img src="{{ asset($studio->image ?? 'images/studio-a.jpg') }}"
@@ -812,7 +895,7 @@
 
     <section id="kontak" class="contact-sec">
         <div class="container contact-grid">
-            <div>
+            <div data-reveal>
                 <h2 class="sec-title font-serif">Datang dan mulai bermain</h2>
                 <div class="map-box">
                     <iframe title="Peta Lokasi Studio Musik Positif"
@@ -829,7 +912,7 @@
                 </div>
             </div>
 
-            <div>
+            <div data-reveal data-delay="60">
                 <h2 class="sec-title font-serif">Hubungi kami</h2>
                 <p class="sec-sub">Ada pertanyaan tentang studio atau reservasi? Kirim pesanmu.</p>
 
@@ -968,8 +1051,12 @@
                 });
             });
 
-            // Perbarui indikator menu otomatis saat halaman di-scroll
-            window.addEventListener('scroll', function() {
+            // Efek shadow navbar saat scroll & perbarui indikator menu otomatis
+            function handleScrollEffects() {
+                if (navbar) {
+                    navbar.classList.toggle('is-scrolled', window.scrollY > 16);
+                }
+
                 if (isClickScrolling) return;
 
                 // Jika sudah mendekati paling bawah halaman, tandai kontak
@@ -988,7 +1075,33 @@
                     }
                 });
                 setActiveMenu(currentId);
-            }, { passive: true });
+            }
+
+            window.addEventListener('scroll', handleScrollEffects, { passive: true });
+            handleScrollEffects();
+
+            // Lightweight IntersectionObserver Scroll Reveal
+            const revealEls = document.querySelectorAll('[data-reveal]');
+            if ('IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const delay = entry.target.getAttribute('data-delay');
+                            if (delay) {
+                                entry.target.style.transitionDelay = delay + 'ms';
+                            }
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.12
+                });
+
+                revealEls.forEach(el => revealObserver.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add('is-visible'));
+            }
         });
     </script>
 </body>

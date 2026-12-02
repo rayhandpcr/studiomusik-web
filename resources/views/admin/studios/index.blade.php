@@ -437,17 +437,34 @@
 
 @section('content')
 <!-- Header Halaman -->
-<div class="studios-header">
-    <div class="studios-eyebrow">Admin / desktop</div>
-    <h1 class="studios-h1 font-serif">Kelola studio</h1>
-    <p class="studios-sub">Atur ruang studio, tarif per jam, kapasitas, peralatan, dan ketersediaannya.</p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Admin / Desktop / Kelola Studio</div>
+            <h1 class="studios-h1 font-serif">Kelola Studio</h1>
+            <p class="page-subtitle">Atur ruang studio, tarif per jam, kapasitas, peralatan, dan ketersediaannya.</p>
+        </div>
+    </div>
+
+    <div class="page-header-actions">
+        <a href="{{ route('admin.studios.create') }}" class="btn-add-primary">
+            + Tambah Studio
+        </a>
+    </div>
 </div>
 
 <!-- ================= KARTU 1: DAFTAR STUDIO ================= -->
 <div class="studio-card">
-    <h2 class="card-title-serif font-serif">Daftar studio</h2>
+    <h2 class="card-title-serif font-serif">Daftar Studio</h2>
 
-    <!-- Baris Filter & Tombol Tambah -->
+    <!-- Baris Filter -->
     <div class="filter-action-row">
         <form method="GET" action="{{ route('admin.studios.index') }}" class="filter-inputs-group">
             <!-- Cari Studio -->
@@ -471,11 +488,6 @@
                 <a href="{{ route('admin.studios.index') }}" class="btn-filter-apply" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">Reset</a>
             @endif
         </form>
-
-        <!-- Tombol Tambah Studio Baru -->
-        <a href="{{ route('admin.studios.create') }}" class="btn-add-primary">
-            + Tambah studio
-        </a>
     </div>
 
     <!-- Tabel Studio -->

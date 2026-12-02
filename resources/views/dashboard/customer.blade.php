@@ -21,6 +21,12 @@
         display: flex;
         flex-direction: column;
         gap: 6px;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stat-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(28, 53, 98, 0.07);
     }
 
     .stat-label {
@@ -336,11 +342,23 @@
 
 <!-- ================= 1. HEADER HALAMAN ================= -->
 <div class="page-header">
-    <div class="page-eyebrow">Pelanggan / desktop</div>
-    <h1 class="page-h1 font-serif">Dashboard pelanggan</h1>
-    <p class="page-subtitle">
-        <span id="dynamicGreeting">{{ $greeting }}</span>, {{ $customerFirstName }}. Berikut ringkasan aktivitas dan jadwal latihanmu.
-    </p>
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Pelanggan / Desktop / Dashboard</div>
+            <h1 class="page-h1 font-serif">Dashboard Pelanggan</h1>
+            <p class="page-subtitle">
+                <span id="dynamicGreeting">{{ $greeting }}</span>, {{ $customerFirstName }}. Berikut ringkasan aktivitas dan jadwal latihanmu.
+            </p>
+        </div>
+    </div>
 </div>
 
 <!-- ================= 2. BARIS 1: 3 KARTU RINGKASAN STATISTIK ================= -->
@@ -373,7 +391,7 @@
     <div class="nearest-card" id="jadwal-terdekat">
         <div>
             <div class="nearest-header">
-                <h2 class="card-h2 font-serif">Jadwal terdekat</h2>
+                <h2 class="card-h2 font-serif">Jadwal Terdekat</h2>
                 @if ($nearest)
                     @php
                         $st = strtolower($nearest->status);
@@ -445,7 +463,7 @@
     <!-- Kartu Kanan: Notifikasi Terbaru -->
     <div class="notif-card" id="notifikasi-terbaru">
         <div>
-            <h2 class="card-h2 font-serif">Notifikasi terbaru</h2>
+            <h2 class="card-h2 font-serif">Notifikasi Terbaru</h2>
             <div class="card-sub" style="margin-bottom: 12px;">Pembaruan aktivitas reservasi</div>
 
             <div class="notif-list">
@@ -471,7 +489,7 @@
 <div class="table-card" id="reservasi-terbaru">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
         <div>
-            <h2 class="card-h2 font-serif" style="margin-bottom: 2px;">Reservasi terbaru</h2>
+            <h2 class="card-h2 font-serif" style="margin-bottom: 2px;">Reservasi Terbaru</h2>
             <div class="card-sub">Daftar riwayat pemesanan studio musikmu</div>
         </div>
         <a href="{{ route('reservations.index') }}" class="btn-header-action">

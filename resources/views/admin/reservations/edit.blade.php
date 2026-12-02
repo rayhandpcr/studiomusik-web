@@ -4,31 +4,6 @@
 
 @section('page_css')
 <style>
-    /* Tombol Kembali */
-    .btn-back {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 9px 16px;
-        background: #FFFFFF;
-        border: 1px solid rgba(71, 89, 116, 0.28);
-        border-radius: 8px;
-        color: #1C3562;
-        font-size: 13px;
-        font-weight: 500;
-        text-decoration: none;
-        box-shadow: 0 1px 2px rgba(28, 53, 98, 0.05);
-        transition: all 0.2s ease;
-        margin-bottom: 20px;
-    }
-
-    .btn-back:hover {
-        background: #F1F4F9;
-        border-color: #1C3562;
-        color: #1C3562;
-        transform: translateX(-2px);
-    }
-
     /* Header Halaman */
     .res-header {
         margin-bottom: 24px;
@@ -56,13 +31,14 @@
 
     /* Kartu */
     .admin-card {
+        width: 100%;
+        box-sizing: border-box;
         background: #FFFFFF;
         border: 1px solid rgba(71, 89, 116, 0.18);
         border-radius: 10px;
         box-shadow: 0 1px 3px rgba(28, 53, 98, 0.06);
         padding: 24px 28px;
-        margin-bottom: 24px;
-        max-width: 960px;
+        margin-bottom: 20px;
     }
 
     .card-title-serif {
@@ -77,6 +53,7 @@
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 16px;
+        width: 100%;
         margin-bottom: 16px;
     }
 
@@ -84,6 +61,7 @@
         display: grid;
         grid-template-columns: 1fr;
         gap: 16px;
+        width: 100%;
         margin-bottom: 16px;
     }
 
@@ -102,13 +80,13 @@
     .form-control {
         background: #F9FAFC;
         border: 1px solid rgba(71, 89, 116, 0.25);
-        border-radius: 7px;
-        padding: 9px 12px;
-        font-size: 13px;
+        border-radius: 8px;
+        padding: 0 14px;
+        font-size: 13.5px;
         color: #1C3562;
         outline: none;
         transition: border-color 0.15s ease, background 0.15s ease;
-        height: 40px;
+        height: 42px;
         width: 100%;
         box-sizing: border-box;
     }
@@ -238,22 +216,32 @@
 @section('content')
 <!-- Tombol Kembali -->
 <a href="{{ route('admin.reservations.index') }}" class="btn-back">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M19 12H5M12 19l-7-7 7-7"/>
     </svg>
-    Kembali ke daftar reservasi
+    <span>Kembali ke daftar reservasi</span>
 </a>
 
 <!-- Header Halaman -->
-<div class="res-header">
-    <div class="res-eyebrow">Admin / desktop / kelola reservasi / ubah</div>
-    <h1 class="res-h1 font-serif">Ubah reservasi &middot; {{ $reservation->booking_code }}</h1>
-    <p class="res-sub">Perbarui jadwal, status reservasi, metode pembayaran, atau catatan admin.</p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Admin / Desktop / Kelola Reservasi / Ubah</div>
+            <h1 class="res-h1 font-serif">Ubah Reservasi &middot; {{ $reservation->booking_code }}</h1>
+            <p class="page-subtitle">Perbarui jadwal, status reservasi, metode pembayaran, atau catatan admin.</p>
+        </div>
+    </div>
 </div>
 
 <!-- Kartu Formulir Ubah Reservasi -->
 <div class="admin-card">
-    <h2 class="card-title-serif font-serif">Form ubah reservasi &middot; {{ $reservation->booking_code }}</h2>
+    <h2 class="card-title-serif font-serif">Form Ubah Reservasi &middot; {{ $reservation->booking_code }}</h2>
     <p style="font-size: 12.5px; color: #475974; margin-bottom: 20px;">
         Jadwal yang diubah harus dicek ketersediaannya terlebih dahulu agar tidak bertabrakan dengan jadwal lain.
     </p>

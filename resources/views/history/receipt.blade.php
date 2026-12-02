@@ -189,21 +189,40 @@
         }
 
         .btn-back {
-            background: #FFFFFF;
-            border: 1px solid rgba(71, 89, 116, 0.35);
-            color: #1C3562;
-            font-size: 13px;
-            font-weight: 500;
-            padding: 10px 18px;
-            border-radius: 7px;
-            cursor: pointer;
-            text-decoration: none;
             display: inline-flex;
             align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: #FFFFFF;
+            border: 1px solid rgba(71, 89, 116, 0.26);
+            border-radius: 8px;
+            color: #1C3562;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            box-shadow: 0 1px 2px rgba(28, 53, 98, 0.05);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-back svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-width: 2;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
         }
 
         .btn-back:hover {
             background: rgba(28, 53, 98, 0.05);
+            border-color: #1C3562;
+            color: #1C3562;
+        }
+
+        .btn-back:hover svg {
+            transform: translateX(-2px);
         }
 
         @media print {
@@ -332,7 +351,10 @@
         </button>
 
         <a href="{{ route('history.index') }}" class="btn-back">
-            Kembali ke Riwayat
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span>Kembali ke Riwayat</span>
         </a>
     </div>
 

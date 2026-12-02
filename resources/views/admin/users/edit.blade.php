@@ -4,31 +4,6 @@
 
 @section('page_css')
 <style>
-    /* Tombol Kembali */
-    .btn-back {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 9px 16px;
-        background: #FFFFFF;
-        border: 1px solid rgba(71, 89, 116, 0.28);
-        border-radius: 8px;
-        color: #1C3562;
-        font-size: 13px;
-        font-weight: 500;
-        text-decoration: none;
-        box-shadow: 0 1px 2px rgba(28, 53, 98, 0.05);
-        transition: all 0.2s ease;
-        margin-bottom: 20px;
-    }
-
-    .btn-back:hover {
-        background: #F1F4F9;
-        border-color: #1C3562;
-        color: #1C3562;
-        transform: translateX(-2px);
-    }
-
     /* Header Halaman */
     .users-header {
         margin-bottom: 24px;
@@ -56,13 +31,14 @@
 
     /* Kartu Form */
     .user-card {
+        width: 100%;
+        box-sizing: border-box;
         background: #FFFFFF;
         border: 1px solid rgba(71, 89, 116, 0.18);
         border-radius: 10px;
         box-shadow: 0 1px 3px rgba(28, 53, 98, 0.06);
         padding: 24px 28px;
-        margin-bottom: 24px;
-        max-width: 920px;
+        margin-bottom: 20px;
     }
 
     .card-title-serif {
@@ -75,15 +51,17 @@
     .form-grid-2 {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 18px;
-        margin-bottom: 18px;
+        gap: 16px;
+        width: 100%;
+        margin-bottom: 16px;
     }
 
     .form-grid-3 {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;
-        gap: 18px;
-        margin-bottom: 18px;
+        gap: 16px;
+        width: 100%;
+        margin-bottom: 16px;
     }
 
     .form-group {
@@ -100,11 +78,13 @@
 
     .form-control {
         width: 100%;
+        box-sizing: border-box;
+        height: 42px;
         background: #F9FAFC;
         border: 1px solid rgba(71, 89, 116, 0.28);
-        border-radius: 7px;
-        padding: 9px 12px;
-        font-size: 13px;
+        border-radius: 8px;
+        padding: 0 14px;
+        font-size: 13.5px;
         color: #1C3562;
         outline: none;
         transition: border-color 0.15s ease, background 0.15s ease;
@@ -177,22 +157,33 @@
 @section('content')
 <!-- Tombol Kembali -->
 <a href="{{ route('admin.users.index') }}" class="btn-back">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M19 12H5M12 19l-7-7 7-7"/>
     </svg>
-    Kembali ke daftar pengguna
+    <span>Kembali ke daftar pengguna</span>
 </a>
 
 <!-- Header Halaman -->
-<div class="users-header">
-    <div class="users-eyebrow">Admin / desktop / kelola pengguna / ubah</div>
-    <h1 class="users-h1 font-serif">Ubah pengguna &middot; {{ $user->name }}</h1>
-    <p class="users-sub">Perbarui informasi akun pengguna. Perubahan tidak akan menghapus riwayat transaksi atau reservasi.</p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Admin / Desktop / Kelola Pengguna / Ubah</div>
+            <h1 class="users-h1 font-serif">Ubah Pengguna &middot; {{ $user->name }}</h1>
+            <p class="page-subtitle">Perbarui informasi akun pengguna. Perubahan tidak akan menghapus riwayat transaksi atau reservasi.</p>
+        </div>
+    </div>
 </div>
 
 <!-- Kartu Formulir Ubah -->
 <div class="user-card">
-    <h2 class="card-title-serif font-serif">Form ubah pengguna</h2>
+    <h2 class="card-title-serif font-serif">Form Ubah Pengguna</h2>
     <p style="font-size: 12.5px; color: #475974; margin-bottom: 20px;">
         Sesuaikan nama, email, nomor WhatsApp, peran, atau status akun pengguna di bawah ini.
     </p>

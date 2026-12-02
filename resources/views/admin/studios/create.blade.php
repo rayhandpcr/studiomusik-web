@@ -4,31 +4,6 @@
 
 @section('page_css')
 <style>
-    /* Tombol Kembali */
-    .btn-back {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 9px 16px;
-        background: #FFFFFF;
-        border: 1px solid rgba(71, 89, 116, 0.28);
-        border-radius: 8px;
-        color: #1C3562;
-        font-size: 13px;
-        font-weight: 500;
-        text-decoration: none;
-        box-shadow: 0 1px 2px rgba(28, 53, 98, 0.05);
-        transition: all 0.2s ease;
-        margin-bottom: 20px;
-    }
-
-    .btn-back:hover {
-        background: #F1F4F9;
-        border-color: #1C3562;
-        color: #1C3562;
-        transform: translateX(-2px);
-    }
-
     /* Header Halaman */
     .studios-header {
         margin-bottom: 24px;
@@ -56,12 +31,14 @@
 
     /* Kartu */
     .studio-card {
+        width: 100%;
+        box-sizing: border-box;
         background: #FFFFFF;
         border: 1px solid rgba(71, 89, 116, 0.18);
         border-radius: 10px;
         box-shadow: 0 1px 3px rgba(28, 53, 98, 0.06);
         padding: 24px 28px;
-        margin-bottom: 24px;
+        margin-bottom: 20px;
     }
 
     .card-title-serif {
@@ -153,13 +130,15 @@
     .form-grid-2 {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 18px;
+        gap: 16px;
+        width: 100%;
     }
 
     .form-grid-3 {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;
-        gap: 18px;
+        gap: 16px;
+        width: 100%;
     }
 
     .form-group {
@@ -176,11 +155,13 @@
 
     .form-control {
         width: 100%;
+        box-sizing: border-box;
+        height: 42px;
         background: #F9FAFC;
         border: 1px solid rgba(71, 89, 116, 0.28);
-        border-radius: 7px;
-        padding: 9px 12px;
-        font-size: 13px;
+        border-radius: 8px;
+        padding: 0 14px;
+        font-size: 13.5px;
         color: #1C3562;
         outline: none;
         transition: border-color 0.15s ease, background 0.15s ease;
@@ -192,8 +173,10 @@
     }
 
     .textarea-control {
+        height: auto;
         resize: vertical;
-        min-height: 80px;
+        padding: 12px 14px;
+        min-height: 96px;
     }
 
     .rate-note-box {
@@ -255,22 +238,33 @@
 @section('content')
 <!-- Tombol Kembali -->
 <a href="{{ route('admin.studios.index') }}" class="btn-back">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M19 12H5M12 19l-7-7 7-7"/>
     </svg>
-    Kembali ke daftar studio
+    <span>Kembali ke daftar studio</span>
 </a>
 
 <!-- Header Halaman -->
-<div class="studios-header">
-    <div class="studios-eyebrow">Admin / desktop / kelola studio / tambah</div>
-    <h1 class="studios-h1 font-serif">Tambah studio</h1>
-    <p class="studios-sub">Tambahkan ruang studio musik baru, tarif per jam, kapasitas, dan fasilitas peralatannya.</p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Admin / Desktop / Kelola Studio / Tambah</div>
+            <h1 class="studios-h1 font-serif">Tambah Studio</h1>
+            <p class="page-subtitle">Tambahkan ruang studio musik baru, tarif per jam, kapasitas, dan fasilitas peralatannya.</p>
+        </div>
+    </div>
 </div>
 
 <!-- Kartu Formulir Tambah Studio -->
 <div class="studio-card">
-    <h2 class="card-title-serif font-serif">Form tambah studio</h2>
+    <h2 class="card-title-serif font-serif">Form Tambah Studio</h2>
     <p style="font-size: 12.5px; color: #475974; margin-bottom: 22px;">
         Pastikan spesifikasi studio dan tarif per jam telah sesuai dengan fasilitas yang disediakan.
     </p>

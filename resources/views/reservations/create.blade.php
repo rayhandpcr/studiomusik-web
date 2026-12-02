@@ -179,12 +179,13 @@
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: all 0.18s ease;
     }
 
     .cal-date-btn:hover:not(:disabled) {
         border-color: #1C3562;
         color: #1C3562;
+        transform: translateY(-1px);
     }
 
     .cal-date-btn.selected {
@@ -230,7 +231,7 @@
         flex-direction: column;
         gap: 2px;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: all 0.18s ease;
         user-select: none;
     }
 
@@ -242,6 +243,7 @@
     .slot-card:hover:not(.is-booked):not(.is-selected) {
         background: rgba(160, 170, 84, 0.25);
         border-color: #A0AA54;
+        transform: translateY(-1px);
     }
 
     .slot-card.is-booked {
@@ -258,6 +260,10 @@
 
     .slot-card.is-selected {
         background: #1C3562 !important;
+        border-color: #1C3562 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(28, 53, 98, 0.16);
+    }
         border: 1px solid #1C3562 !important;
     }
 
@@ -453,27 +459,37 @@
 @section('content')
 <!-- Header Halaman -->
 <div class="page-header">
-    <div class="page-eyebrow">Pelanggan / desktop</div>
-    <h1 class="page-h1 font-serif">Reservasi baru</h1>
-    <p class="page-subtitle">
-        Pilih studio, tanggal, dan slot jam untuk sesi latihanmu.
-    </p>
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Pelanggan / Desktop / Reservasi Baru</div>
+            <h1 class="page-h1 font-serif">Reservasi Baru</h1>
+            <p class="page-subtitle">
+                Pilih studio, tanggal, dan slot jam untuk sesi latihanmu.
+            </p>
 
-    <!-- Indikator Langkah (Stepper) -->
-    <div class="stepper">
-        <div class="step-item active" id="step1">
-            <span class="step-badge">1</span>
-            <span class="step-text">Pilih jadwal</span>
-        </div>
-        <span class="step-arrow">&rarr;</span>
-        <div class="step-item" id="step2">
-            <span class="step-badge">2</span>
-            <span class="step-text">Konfirmasi</span>
-        </div>
-        <span class="step-arrow">&rarr;</span>
-        <div class="step-item" id="step3">
-            <span class="step-badge">3</span>
-            <span class="step-text">Pembayaran</span>
+            <!-- Indikator Langkah (Stepper) -->
+            <div class="stepper">
+                <div class="step-item active" id="step1">
+                    <span class="step-badge">1</span>
+                    <span class="step-text">Pilih jadwal</span>
+                </div>
+                <span class="step-arrow">&rarr;</span>
+                <div class="step-item" id="step2">
+                    <span class="step-badge">2</span>
+                    <span class="step-text">Konfirmasi</span>
+                </div>
+                <span class="step-arrow">&rarr;</span>
+                <div class="step-item" id="step3">
+                    <span class="step-badge">3</span>
+                    <span class="step-text">Pembayaran</span>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -490,7 +506,7 @@
         <div class="left-col">
             <!-- Kartu 1: Pilih Studio & Tanggal -->
             <div class="card">
-                <h2 class="card-h2 font-serif">Pilih studio &amp; tanggal</h2>
+                <h2 class="card-h2 font-serif">Pilih Studio &amp; Tanggal</h2>
                 <div class="card-sub">Tentukan ruang studio dan tanggal bermain bandmu.</div>
 
                 <div class="form-group">
@@ -537,7 +553,7 @@
 
             <!-- Kartu 2: Pilih Slot Jam -->
             <div class="card">
-                <h2 class="card-h2 font-serif">Pilih slot jam</h2>
+                <h2 class="card-h2 font-serif">Pilih Slot Jam</h2>
                 <div class="card-sub">
                     <span id="slotDateText">16 November 2026</span> &middot; setiap slot berdurasi 1 jam.
                 </div>
@@ -594,7 +610,7 @@
 
         <!-- ================= KOLOM KANAN: RINGKASAN BIAYA ================= -->
         <div class="summary-card">
-            <h2 class="card-h2 font-serif">Ringkasan biaya</h2>
+            <h2 class="card-h2 font-serif">Ringkasan Biaya</h2>
 
             <div class="summary-list">
                 <div class="summary-item">

@@ -424,12 +424,22 @@
 @endphp
 
 <!-- ================= 1. HEADER HALAMAN ================= -->
-<div class="ext-page-header">
-    <div class="ext-page-eyebrow">Pelanggan / desktop</div>
-    <h1 class="ext-page-h1">Ajukan perpanjangan</h1>
-    <p class="ext-page-sub">
-        Tambahkan waktu latihan pada reservasi aktif. Persetujuan mengikuti ketersediaan studio.
-    </p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Pelanggan / Desktop / Ajukan Perpanjangan</div>
+            <h1 class="ext-page-h1">Ajukan Perpanjangan</h1>
+            <p class="page-subtitle">
+                Tambahkan waktu latihan pada reservasi aktif. Persetujuan mengikuti ketersediaan studio.
+            </p>
+        </div>
+    </div>
 </div>
 
 <!-- ================= 2. GRID UTAMA 2 KOLOM (330px 1fr) ================= -->
@@ -472,7 +482,7 @@
         <!-- Kartu Reservasi Terpilih -->
         <div class="card-selected-res">
             <div class="card-selected-header">
-                <h2 class="card-title-serif">Reservasi terpilih</h2>
+                <h2 class="card-title-serif">Reservasi Terpilih</h2>
                 <span id="cardBadge" class="badge-status {{ $hasSelected && $selected->status === 'dikonfirmasi' ? 'badge-status-green' : 'badge-status-amber' }}">
                     <span id="cardBadgeText">
                         @if ($hasSelected)
@@ -542,7 +552,7 @@
     <!-- ================= KOLOM KANAN: KARTU PENGAJUAN SAAT INI ================= -->
     <div class="card-extension-form">
         <h2 class="ext-form-title">
-            Pengajuan saat ini &middot; tambah <span id="titleExtraHours">1</span> jam
+            Pengajuan Saat Ini &middot; Tambah <span id="titleExtraHours">1</span> Jam
         </h2>
 
         <form method="POST" action="{{ route('extensions.store') }}" id="extensionForm">
@@ -638,7 +648,7 @@
 
 <!-- ================= 3. KARTU BAWAH LEBAR PENUH (INFORMASI PENTING!!!) ================= -->
 <div class="card-warning-bottom">
-    <h2 class="warning-h2">Informasi penting!!!</h2>
+    <h2 class="warning-h2">Informasi Penting!!!</h2>
 
     <!-- Pill Badge Merah/Marun -->
     <div>

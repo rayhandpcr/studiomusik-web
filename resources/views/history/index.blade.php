@@ -308,15 +308,25 @@
 
 @section('content')
 <!-- Header Halaman -->
-<div class="hist-header">
-    <div class="hist-eyebrow">Pelanggan / desktop</div>
-    <h1 class="hist-h1 font-serif">Riwayat</h1>
-    <p class="hist-sub">Arsip sesi latihan dan rincian transaksi yang sudah selesai.</p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5M12 7v5l3 2" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Pelanggan / Desktop / Riwayat Reservasi</div>
+            <h1 class="hist-h1 font-serif">Riwayat Reservasi</h1>
+            <p class="page-subtitle">Arsip sesi latihan dan rincian transaksi yang sudah selesai.</p>
+        </div>
+    </div>
 </div>
 
 <!-- ================= KARTU 1: RIWAYAT RESERVASI ================= -->
 <div class="cust-card">
-    <h2 class="card-title-serif font-serif">Riwayat reservasi</h2>
+    <h2 class="card-title-serif font-serif">Daftar Riwayat</h2>
 
     <!-- Baris Filter 3 Kolom -->
     <form method="GET" action="{{ route('history.index') }}" class="filter-grid-3">
@@ -512,7 +522,7 @@
 
         <!-- Kartu Kanan: Aktivitas Reservasi (Timeline) -->
         <div class="cust-card">
-            <h2 class="card-title-serif font-serif" style="margin-bottom: 18px;">Aktivitas reservasi</h2>
+            <h2 class="card-title-serif font-serif" style="margin-bottom: 18px;">Aktivitas Reservasi</h2>
 
             <div class="timeline-container">
                 <!-- Log 1: Sesi Latihan Selesai -->

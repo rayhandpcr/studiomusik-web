@@ -359,17 +359,34 @@
 
 @section('content')
 <!-- Header Halaman -->
-<div class="users-header">
-    <div class="users-eyebrow">Admin / desktop</div>
-    <h1 class="users-h1 font-serif">Kelola pengguna</h1>
-    <p class="users-sub">Kelola akun pelanggan, hak akses, dan status pengguna.</p>
+<div class="page-header">
+    <div class="page-header-left">
+        <div class="page-icon-badge">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+        </div>
+        <div class="page-header-text">
+            <div class="page-eyebrow">Admin / Desktop / Kelola Pengguna</div>
+            <h1 class="users-h1 font-serif">Kelola Pengguna</h1>
+            <p class="page-subtitle">Kelola akun pelanggan, hak akses, dan status pengguna.</p>
+        </div>
+    </div>
+
+    <div class="page-header-actions">
+        <a href="{{ route('admin.users.create') }}" class="btn-add-primary">
+            + Tambah Pengguna
+        </a>
+    </div>
 </div>
 
 <!-- ================= KARTU 1: DAFTAR PENGGUNA ================= -->
 <div class="user-card">
-    <h2 class="card-title-serif font-serif">Daftar pengguna</h2>
+    <h2 class="card-title-serif font-serif">Daftar Pengguna</h2>
 
-    <!-- Baris Filter & Tombol Tambah -->
+    <!-- Baris Filter -->
     <div class="filter-action-row">
         <form method="GET" action="{{ route('admin.users.index') }}" class="filter-inputs-group">
             <!-- Cari Pengguna -->
@@ -403,11 +420,6 @@
                 <a href="{{ route('admin.users.index') }}" class="btn-filter-apply" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">Reset</a>
             @endif
         </form>
-
-        <!-- Tombol Tambah Pengguna Baru -->
-        <a href="{{ route('admin.users.create') }}" class="btn-add-primary">
-            + Pengguna
-        </a>
     </div>
 
     <!-- Tabel Pengguna -->
