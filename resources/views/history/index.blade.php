@@ -46,13 +46,6 @@
         margin-bottom: 16px;
     }
 
-    .card-subtitle-serif {
-        font-size: 20px;
-        font-weight: 400;
-        color: #1C3562;
-        margin-bottom: 16px;
-    }
-
     /* Baris Filter 3 Kolom */
     .filter-grid-3 {
         display: grid;
@@ -136,10 +129,6 @@
         background: rgba(28, 53, 98, 0.03);
     }
 
-    .cust-hist-table tbody tr.row-selected td {
-        background: rgba(28, 53, 98, 0.06);
-    }
-
     .pill-badge {
         display: inline-flex;
         align-items: center;
@@ -156,42 +145,37 @@
         border: 1px solid rgba(160, 170, 84, 0.50);
     }
 
-    .action-link {
-        color: #1C3562;
-        font-weight: 600;
-        text-decoration: underline;
-        font-size: 12.5px;
-        cursor: pointer;
-    }
-
-    .action-link:hover {
-        color: #15284B;
-    }
-
-    /* Grid 2 Kolom Baris 2 */
-    .grid-detail-2 {
-        display: grid;
-        grid-template-columns: 1.25fr 1fr;
-        gap: 20px;
-        margin-top: 20px;
-    }
-
-    .detail-spec-row {
-        display: flex;
-        justify-content: space-between;
+    .btn-detail-outline {
+        display: inline-flex;
         align-items: center;
-        padding: 9px 0;
-        border-bottom: 1px solid rgba(71, 89, 116, 0.12);
-        font-size: 13px;
-    }
-
-    .detail-spec-label {
-        color: #475974;
-    }
-
-    .detail-spec-val {
+        gap: 6px;
+        padding: 6px 12px;
+        background: #FFFFFF;
+        border: 1px solid rgba(71, 89, 116, 0.26);
+        border-radius: 8px;
         color: #1C3562;
+        font-size: 12.5px;
         font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .btn-detail-outline:hover {
+        background: rgba(28, 53, 98, 0.05);
+        border-color: #1C3562;
+        color: #1C3562;
+    }
+
+    .btn-detail-outline svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+    }
+
+    .btn-detail-outline:hover svg {
+        transform: translateX(2px);
     }
 
     .btn-action-primary {
@@ -214,92 +198,8 @@
         background: #15284B;
     }
 
-    .btn-action-outline {
-        background: #FFFFFF;
-        border: 1px solid rgba(71, 89, 116, 0.35);
-        color: #1C3562;
-        font-size: 13px;
-        font-weight: 500;
-        padding: 9px 16px;
-        border-radius: 7px;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: all 0.15s ease;
-        cursor: pointer;
-    }
-
-    .btn-action-outline:hover {
-        background: rgba(28, 53, 98, 0.05);
-        border-color: #1C3562;
-    }
-
-    /* Timeline Log Aktivitas */
-    .timeline-container {
-        position: relative;
-        padding-left: 20px;
-        margin-top: 8px;
-    }
-
-    .timeline-container::before {
-        content: '';
-        position: absolute;
-        top: 6px;
-        bottom: 6px;
-        left: 6px;
-        width: 2px;
-        background: rgba(71, 89, 116, 0.20);
-    }
-
-    .timeline-item {
-        position: relative;
-        padding-bottom: 20px;
-    }
-
-    .timeline-item:last-child {
-        padding-bottom: 0;
-    }
-
-    .timeline-dot {
-        position: absolute;
-        left: -20px;
-        top: 4px;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: #A0AA54;
-        border: 2px solid #FFFFFF;
-        box-shadow: 0 0 0 1px #A0AA54;
-    }
-
-    .timeline-date {
-        font-size: 11px;
-        font-weight: 700;
-        color: #1C3562;
-        letter-spacing: 0.02em;
-        margin-bottom: 3px;
-    }
-
-    .timeline-title {
-        font-size: 13px;
-        font-weight: 600;
-        color: #1C3562;
-        margin-bottom: 2px;
-    }
-
-    .timeline-desc {
-        font-size: 12px;
-        color: #475974;
-        line-height: 1.4;
-    }
-
     @media (max-width: 900px) {
         .filter-grid-3 {
-            grid-template-columns: 1fr;
-        }
-
-        .grid-detail-2 {
             grid-template-columns: 1fr;
         }
     }
@@ -396,13 +296,12 @@
                 @else
                     @foreach ($histories as $item)
                         @php
-                            $isSelected = ($selectedHistory && $selectedHistory->id === $item->id);
                             $dateClean = $item->reservation_date ? \Carbon\Carbon::parse($item->reservation_date)->translatedFormat('d M') : '-';
                         @endphp
-                        <tr class="{{ $isSelected ? 'row-selected' : '' }}">
+                        <tr>
                             <!-- Kolom 1: ID / studio -->
                             <td>
-                                <strong style="font-family: monospace; font-size: 13px;">{{ $item->booking_code }}</strong>
+                                <strong class="num-tabular" style="font-size: 13px;">{{ $item->booking_code }}</strong>
                                 <span style="color: #475974;"> / {{ $item->studio?->name ?? 'Studio' }}</span>
                             </td>
 
@@ -428,8 +327,12 @@
 
                             <!-- Kolom 6: Tindakan -->
                             <td>
-                                <a href="{{ route('history.index', array_merge(request()->query(), ['selected' => $item->id])) }}#detail-riwayat" class="action-link">
-                                    Lihat detail
+                                <a href="{{ route('history.show', $item->id) }}" class="btn-detail-outline">
+                                    <span>Lihat detail</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M5 12h14" />
+                                        <path d="m12 5 7 7-7 7" />
+                                    </svg>
                                 </a>
                             </td>
                         </tr>
@@ -445,135 +348,4 @@
         <div>{{ $histories->links() }}</div>
     </div>
 </div>
-
-<!-- ================= BARIS 2: GRID 2 KOLOM (DETAIL & AKTIVITAS) ================= -->
-@if ($selectedHistory)
-    @php
-        $resDateFormatted = $selectedHistory->reservation_date
-            ? \Carbon\Carbon::parse($selectedHistory->reservation_date)->translatedFormat('l, d F Y')
-            : '-';
-    @endphp
-
-    <div class="grid-detail-2" id="detail-riwayat">
-        <!-- Kartu Kiri: Detail Reservasi Selesai -->
-        <div class="cust-card">
-            <h2 class="card-title-serif font-serif" style="margin-bottom: 2px;">
-                Detail {{ $selectedHistory->booking_code }}
-            </h2>
-            <div class="card-subtitle-serif font-serif">
-                {{ $selectedHistory->studio?->name ?? 'Studio' }} &middot; {{ $resDateFormatted }}
-            </div>
-
-            <!-- Baris Rincian Spesifikasi -->
-            <div class="detail-spec-row">
-                <span class="detail-spec-label">Waktu latihan</span>
-                <span class="detail-spec-val">
-                    {{ $selectedHistory->start_time }}–{{ $selectedHistory->end_time }}
-                </span>
-            </div>
-
-            <div class="detail-spec-row">
-                <span class="detail-spec-label">Tarif &times; durasi</span>
-                <span class="detail-spec-val">
-                    Rp{{ number_format($selectedHistory->studio?->price_per_hour ?? 0, 0, ',', '.') }} &times; {{ $selectedHistory->duration_hours }} jam
-                </span>
-            </div>
-
-            <div class="detail-spec-row">
-                <span class="detail-spec-label">Total dibayar</span>
-                <span class="detail-spec-val" style="font-size: 15px; font-weight: 700; color: #1C3562;">
-                    Rp{{ number_format($selectedHistory->total_price, 0, ',', '.') }}
-                </span>
-            </div>
-
-            <div class="detail-spec-row">
-                <span class="detail-spec-label">Metode pembayaran</span>
-                <span class="detail-spec-val">
-                    {{ $selectedHistory->payment_method ?? 'Transfer bank' }}
-                </span>
-            </div>
-
-            <div class="detail-spec-row" style="border-bottom: none;">
-                <span class="detail-spec-label">Waktu pembayaran</span>
-                <span class="detail-spec-val">
-                    {{ $selectedHistory->paid_at ? \Carbon\Carbon::parse($selectedHistory->paid_at)->translatedFormat('d M Y · H.i') : '-' }} WIB
-                </span>
-            </div>
-
-            <!-- Baris Tombol: Unduh Bukti & Pesan Lagi -->
-            <div style="display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap;">
-                <!-- Unduh Bukti -->
-                <a href="{{ route('history.receipt', $selectedHistory) }}" target="_blank" class="btn-action-outline">
-                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    Unduh bukti
-                </a>
-
-                <!-- Pesan Lagi -->
-                <a href="{{ route('reservations.create', ['studio_id' => $selectedHistory->studio_id]) }}" class="btn-action-primary">
-                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                    </svg>
-                    Pesan lagi
-                </a>
-            </div>
-        </div>
-
-        <!-- Kartu Kanan: Aktivitas Reservasi (Timeline) -->
-        <div class="cust-card">
-            <h2 class="card-title-serif font-serif" style="margin-bottom: 18px;">Aktivitas Reservasi</h2>
-
-            <div class="timeline-container">
-                <!-- Log 1: Sesi Latihan Selesai -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-date">
-                        {{ \Carbon\Carbon::parse($selectedHistory->reservation_date)->translatedFormat('d M Y') }} &middot; {{ $selectedHistory->end_time }} WIB
-                    </div>
-                    <div class="timeline-title">Sesi latihan selesai</div>
-                    <div class="timeline-desc">
-                        Sesi latihan di {{ $selectedHistory->studio?->name }} telah terlaksana dengan durasi {{ $selectedHistory->duration_hours }} jam.
-                    </div>
-                </div>
-
-                <!-- Log 2: Reservasi Dikonfirmasi -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-date">
-                        {{ $selectedHistory->paid_at ? \Carbon\Carbon::parse($selectedHistory->paid_at)->translatedFormat('d M Y · H.i') : \Carbon\Carbon::parse($selectedHistory->created_at)->translatedFormat('d M Y · H.i') }} WIB
-                    </div>
-                    <div class="timeline-title">Reservasi dikonfirmasi oleh admin</div>
-                    <div class="timeline-desc">
-                        Status reservasi telah disetujui dan jadwal slot latihan dikunci.
-                    </div>
-                </div>
-
-                <!-- Log 3: Pembayaran Diterima -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-date">
-                        {{ $selectedHistory->paid_at ? \Carbon\Carbon::parse($selectedHistory->paid_at)->translatedFormat('d M Y · H.i') : \Carbon\Carbon::parse($selectedHistory->created_at)->translatedFormat('d M Y · H.i') }} WIB
-                    </div>
-                    <div class="timeline-title">Pembayaran Rp{{ number_format($selectedHistory->total_price, 0, ',', '.') }} diterima</div>
-                    <div class="timeline-desc">
-                        Pembayaran telah diverifikasi lunas melalui {{ $selectedHistory->payment_method ?? 'Transfer bank' }}.
-                    </div>
-                </div>
-
-                <!-- Log 4: Reservasi Dibuat -->
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-date">
-                        {{ $selectedHistory->created_at ? $selectedHistory->created_at->translatedFormat('d M Y · H.i') : '-' }} WIB
-                    </div>
-                    <div class="timeline-title">Reservasi dibuat oleh {{ auth()->user()->name }}</div>
-                    <div class="timeline-desc">
-                        Kode reservasi {{ $selectedHistory->booking_code }} diterbitkan secara otomatis oleh sistem.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-@endif
 @endsection

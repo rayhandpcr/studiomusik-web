@@ -184,7 +184,8 @@
     }
 
     .cell-booking-id {
-        font-family: monospace;
+        font-family: var(--font-dm-sans);
+        font-variant-numeric: tabular-nums;
         font-size: 13px;
         color: #1C3562;
         font-weight: 600;

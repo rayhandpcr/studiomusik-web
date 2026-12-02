@@ -17,7 +17,7 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        font-family: 'Inter', sans-serif;
+        font-family: var(--font-montserrat);
         font-size: 13.5px;
         font-weight: 500;
         color: rgba(71, 89, 116, 0.72);
@@ -260,11 +260,9 @@
 
     .slot-card.is-selected {
         background: #1C3562 !important;
-        border-color: #1C3562 !important;
+        border: 1px solid #1C3562 !important;
         transform: translateY(-1px);
         box-shadow: 0 4px 10px rgba(28, 53, 98, 0.16);
-    }
-        border: 1px solid #1C3562 !important;
     }
 
     .slot-card.is-selected .slot-time,

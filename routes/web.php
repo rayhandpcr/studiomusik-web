@@ -80,6 +80,7 @@ Route::middleware('auth')->group(function () {
 
     // Riwayat Reservasi Pelanggan
     Route::get('/history', [HistoryController::class, 'index'])->name('history.index');
+    Route::get('/riwayat/{reservation}', [HistoryController::class, 'show'])->name('history.show');
     Route::get('/history/{reservation}/receipt', [HistoryController::class, 'receipt'])->name('history.receipt');
 });
 

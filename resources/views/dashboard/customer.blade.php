@@ -555,7 +555,7 @@
                         <tr>
                             <!-- ID / studio -->
                             <td>
-                                <div class="cell-primary" style="font-family: monospace; color: #1C3562; font-weight: 600;">
+                                <div class="cell-primary num-tabular" style="color: #1C3562; font-weight: 600;">
                                     {{ $res->booking_code }}
                                 </div>
                                 <div class="cell-sub">

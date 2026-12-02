@@ -17,7 +17,7 @@
     }
 
     .ext-page-h1 {
-        font-family: 'Times New Roman', Times, Georgia, serif;
+        font-family: var(--font-playfair);
         font-size: 32px;
         font-weight: 400;
         color: #1C3562;
@@ -89,7 +89,7 @@
     }
 
     .card-title-serif {
-        font-family: 'Times New Roman', Times, Georgia, serif;
+        font-family: var(--font-playfair);
         font-size: 19px;
         font-weight: 400;
         color: #1C3562;
@@ -120,7 +120,7 @@
     }
 
     .studio-notes-title {
-        font-family: 'Times New Roman', Times, Georgia, serif;
+        font-family: var(--font-playfair);
         font-size: 20px;
         font-weight: 400;
         color: #1C3562;
@@ -175,7 +175,7 @@
     }
 
     .ext-form-title {
-        font-family: 'Times New Roman', Times, Georgia, serif;
+        font-family: var(--font-playfair);
         font-size: 19px;
         font-weight: 400;
         color: #1C3562;
@@ -326,7 +326,7 @@
     }
 
     .warning-h2 {
-        font-family: 'Times New Roman', Times, Georgia, serif;
+        font-family: var(--font-playfair);
         font-size: 19px;
         font-weight: 400;
         color: #B91C1C;

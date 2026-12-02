@@ -494,7 +494,7 @@
                         <tr>
                             <!-- Kolom 1: ID / pelanggan -->
                             <td>
-                                <strong style="font-family: monospace; font-size: 13px;">{{ $res->booking_code }}</strong>
+                                <strong class="num-tabular" style="font-size: 13px;">{{ $res->booking_code }}</strong>
                                 <span style="color: #475974;"> / {{ $custFirstName }}</span>
                             </td>
 

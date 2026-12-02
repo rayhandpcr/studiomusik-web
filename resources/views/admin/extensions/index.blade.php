@@ -427,7 +427,7 @@
                         <tr class="{{ $isSelected ? 'row-selected' : '' }}" onclick="window.location='{{ route('admin.extensions.index', array_merge(request()->query(), ['selected' => $ext->id])) }}#detail-pengajuan'">
                             <!-- Kolom 1: Reservasi -->
                             <td>
-                                <strong style="font-family: monospace; font-size: 13px;">{{ $ext->reservation?->booking_code ?? '-' }}</strong>
+                                <strong class="num-tabular" style="font-size: 13px;">{{ $ext->reservation?->booking_code ?? '-' }}</strong>
                             </td>
 
                             <!-- Kolom 2: Pelanggan / studio -->

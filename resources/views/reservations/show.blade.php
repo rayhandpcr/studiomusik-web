@@ -17,7 +17,7 @@
         border: 1px solid rgba(71, 89, 116, 0.26);
         border-radius: 8px;
         color: #1C3562;
-        font-family: 'Inter', sans-serif;
+        font-family: var(--font-montserrat);
         font-size: 13px;
         font-weight: 500;
         text-decoration: none;
@@ -57,7 +57,7 @@
     }
 
     .show-h1 {
-        font-family: 'Times New Roman', Times, Georgia, serif;
+        font-family: var(--font-playfair);
         font-size: 32px;
         font-weight: 400;
         color: #1C3562;
@@ -96,7 +96,7 @@
     }
 
     .show-card-title {
-        font-family: 'Times New Roman', Times, Georgia, serif;
+        font-family: var(--font-playfair);
         font-size: 20px;
         font-weight: 400;
         color: #1C3562;
@@ -136,7 +136,8 @@
     }
 
     .booking-code-highlight {
-        font-family: monospace;
+        font-family: var(--font-dm-sans);
+        font-variant-numeric: tabular-nums;
         color: #1C3562;
         font-weight: 700;
         font-size: 14px;

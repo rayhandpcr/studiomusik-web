@@ -18,7 +18,7 @@
         border: 1px solid rgba(71, 89, 116, 0.26);
         border-radius: 8px;
         color: #1C3562;
-        font-family: 'Inter', sans-serif;
+        font-family: var(--font-montserrat);
         font-size: 13px;
         font-weight: 500;
         text-decoration: none;
@@ -249,7 +249,8 @@
     }
 
     .bill-code {
-        font-family: monospace;
+        font-family: var(--font-dm-sans);
+        font-variant-numeric: tabular-nums;
         font-size: 15px;
         font-weight: 700;
         color: #1C3562;

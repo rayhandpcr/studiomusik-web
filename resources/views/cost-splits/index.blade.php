@@ -44,6 +44,8 @@
         box-shadow: 0 1px 3px rgba(28, 53, 98, 0.05);
         border-radius: 10px;
         padding: 22px;
+        width: 100%;
+        box-sizing: border-box;
         display: flex;
         flex-direction: column;
     }
@@ -269,15 +271,29 @@
     }
 
     /* Form Tambah / Ubah Anggota */
+    #formAnggotaCard {
+        width: 100%;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #formAnggotaCard.is-highlighted {
+        border-color: #A0AA54 !important;
+        box-shadow: 0 0 0 4px rgba(160, 170, 84, 0.18) !important;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
     .form-inputs-row {
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 16px;
+        width: 100%;
         margin-top: 10px;
     }
 
     .input-custom {
         width: 100%;
+        box-sizing: border-box;
         background: #FFFFFF;
         border: 1px solid rgba(71, 89, 116, 0.28);
         border-radius: 7px;
@@ -286,6 +302,10 @@
         font-size: 13px;
         outline: none;
         transition: border-color 0.15s ease;
+    }
+
+    #formAnggotaCard .select-res {
+        box-sizing: border-box;
     }
 
     .input-custom:focus {
@@ -333,7 +353,9 @@
         .grid-row-1 {
             grid-template-columns: 1fr;
         }
+    }
 
+    @media (max-width: 767.98px) {
         .form-inputs-row {
             grid-template-columns: 1fr;
         }
@@ -457,7 +479,7 @@
         </form>
 
         <!-- Tombol Tambah Anggota -->
-        <button type="button" class="btn-dark-outline" onclick="resetFormForNewMember()" {{ !$selectedReservation ? 'disabled' : '' }}>
+        <button type="button" id="btnScrollTambahAnggota" class="btn-dark-outline" {{ !$selectedReservation ? 'disabled' : '' }}>
             + Tambah anggota
         </button>
     </div>
@@ -538,7 +560,7 @@
 </div>
 
 <!-- ================= BARIS 3: KARTU LEBAR PENUH (Tambah atau Ubah Anggota) ================= -->
-<div class="cost-card" id="formMemberCard">
+<div class="cost-card" id="formAnggotaCard">
     <h2 class="cost-card-h2 font-serif" id="formMemberTitle">Tambah atau Ubah Anggota</h2>
 
     <form id="splitMemberForm" method="POST" action="{{ route('cost-splits.store') }}">
@@ -598,13 +620,51 @@
     }
 
     // Reset formulir kembali ke mode tambah anggota baru
-    function resetFormForNewMember() {
+    function resetFormForNewMember(shouldFocus = true) {
+        const splitForm = document.getElementById('splitMemberForm');
+        if (splitForm) {
+            splitForm.action = "{{ route('cost-splits.store') }}";
+        }
         document.getElementById('splitIdInput').value = '';
         document.getElementById('memberNameInput').value = '';
         document.getElementById('memberAmountInput').value = '';
         document.getElementById('memberStatusSelect').value = 'belum_bayar';
-        document.getElementById('formMemberTitle').textContent = 'Tambah atau ubah anggota';
-        document.getElementById('memberNameInput').focus();
+        document.getElementById('formMemberTitle').textContent = 'Tambah atau Ubah Anggota';
+        if (shouldFocus) {
+            document.getElementById('memberNameInput').focus();
+        }
+    }
+
+    // Gulir halus menuju kartu form dengan kompensasi topbar sticky
+    function scrollToAnggotaCard(focusTargetSelector = 'input[name="member_name"], input[name="nama_anggota"], input[type="text"]') {
+        const targetCard = document.getElementById('formAnggotaCard');
+        if (!targetCard) {
+            return;
+        }
+
+        if (targetCard.style.display === 'none' || targetCard.hasAttribute('hidden')) {
+            targetCard.style.display = '';
+            targetCard.removeAttribute('hidden');
+        }
+
+        const topOffset = targetCard.getBoundingClientRect().top + window.scrollY - 86;
+        window.scrollTo({ top: topOffset, behavior: 'smooth' });
+
+        targetCard.classList.add('is-highlighted');
+        setTimeout(() => targetCard.classList.remove('is-highlighted'), 1400);
+
+        const focusInput = targetCard.querySelector(focusTargetSelector);
+        if (focusInput) {
+            setTimeout(() => focusInput.focus({ preventScroll: true }), 420);
+        }
+    }
+
+    const btnScrollTambahAnggota = document.getElementById('btnScrollTambahAnggota');
+    if (btnScrollTambahAnggota) {
+        btnScrollTambahAnggota.addEventListener('click', function () {
+            resetFormForNewMember(false);
+            scrollToAnggotaCard('input[name="member_name"], input[name="nama_anggota"], input[type="text"]');
+        });
     }
 
     // Muat data anggota ke formulir untuk diubah
@@ -613,11 +673,9 @@
         document.getElementById('memberNameInput').value = name;
         document.getElementById('memberAmountInput').value = 'Rp' + new Intl.NumberFormat('id-ID').format(amount);
         document.getElementById('memberStatusSelect').value = status;
-        document.getElementById('formMemberTitle').textContent = 'Ubah anggota &middot; ' + name;
+        document.getElementById('formMemberTitle').textContent = 'Ubah Anggota · ' + name;
 
-        // Gulir halus ke formulir
-        document.getElementById('formMemberCard').scrollIntoView({ behavior: 'smooth' });
-        document.getElementById('memberNameInput').focus();
+        scrollToAnggotaCard('#memberNameInput');
     }
 
     // Muat data anggota dan langsung ubah status menjadi Sudah bayar
@@ -626,11 +684,9 @@
         document.getElementById('memberNameInput').value = name;
         document.getElementById('memberAmountInput').value = 'Rp' + new Intl.NumberFormat('id-ID').format(amount);
         document.getElementById('memberStatusSelect').value = 'sudah_bayar';
-        document.getElementById('formMemberTitle').textContent = 'Catat bayar &middot; ' + name;
+        document.getElementById('formMemberTitle').textContent = 'Catat Bayar · ' + name;
 
-        // Gulir halus ke formulir
-        document.getElementById('formMemberCard').scrollIntoView({ behavior: 'smooth' });
-        document.getElementById('memberStatusSelect').focus();
+        scrollToAnggotaCard('#memberStatusSelect');
     }
 </script>
 @endsection

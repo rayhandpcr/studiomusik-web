@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Struk Bukti Pembayaran — {{ $reservation->booking_code }}</title>
+    @include('partials.typography')
     <style>
         * {
             box-sizing: border-box;
@@ -12,9 +13,11 @@
         }
 
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: var(--font-didact);
             background: #F9FAFC;
-            color: #1C3562;
+            color: #334155;
+            font-size: 14.5px;
+            line-height: 1.6;
             padding: 40px 20px;
             display: flex;
             flex-direction: column;
@@ -43,7 +46,7 @@
         }
 
         .brand-title {
-            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-family: var(--font-playfair);
             font-size: 24px;
             font-weight: 700;
             color: #1C3562;
@@ -197,7 +200,7 @@
             border: 1px solid rgba(71, 89, 116, 0.26);
             border-radius: 8px;
             color: #1C3562;
-            font-family: 'Inter', sans-serif;
+            font-family: var(--font-montserrat);
             font-size: 13px;
             font-weight: 500;
             text-decoration: none;
@@ -243,6 +246,7 @@
             }
         }
     </style>
+    @include('partials.typography-theme')
 </head>
 <body>
 

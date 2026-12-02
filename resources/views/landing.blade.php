@@ -5,9 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Studio Musik Positif — Ruang untuk bermusik</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    @include('partials.typography')
     <style>
         * {
             box-sizing: border-box;
@@ -28,10 +26,10 @@
 
         body {
             background: #F9FAFC;
-            color: #1E293B;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 14px;
-            line-height: 1.55;
+            color: #334155;
+            font-family: var(--font-didact);
+            font-size: 14.5px;
+            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -49,11 +47,11 @@
         textarea,
         button,
         select {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: var(--font-didact);
         }
 
         .font-serif {
-            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-family: var(--font-playfair);
         }
 
         .container {
@@ -731,6 +729,7 @@
             }
         }
     </style>
+    @include('partials.typography-theme')
 </head>
 
 <body>

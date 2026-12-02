@@ -439,7 +439,7 @@
                             @endif
                             <td style="font-weight: 600;">{{ $sched->start_time }}–{{ $sched->end_time }}</td>
                             <td>{{ $sched->studio?->name ?? 'Studio' }}</td>
-                            <td style="font-family: monospace; font-size: 12.5px;">{{ $sched->booking_code }}</td>
+                            <td class="num-tabular" style="font-size: 13px; font-weight: 600;">{{ $sched->booking_code }}</td>
                             <td>{{ $sched->user?->name ?? '-' }}</td>
                             <td style="font-weight: 500;">Rp{{ number_format($sched->total_price, 0, ',', '.') }}</td>
                             <td>
