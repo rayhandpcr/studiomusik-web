@@ -299,9 +299,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Pelanggan / Desktop / Detail Reservasi</div>
             <h1 class="show-h1">Detail Reservasi {{ $reservation->booking_code }}</h1>
-            <p class="page-subtitle">
-                Rincian pesanan studio, pembayaran, dan pengajuan perpanjangan waktu.
-            </p>
         </div>
     </div>
 </div>

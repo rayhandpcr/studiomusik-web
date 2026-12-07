@@ -234,7 +234,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Admin / Desktop / Kelola Reservasi / Tambah</div>
             <h1 class="res-h1 font-serif">Tambah Reservasi</h1>
-            <p class="page-subtitle">Buat reservasi studio musik baru secara langsung untuk pelanggan.</p>
         </div>
     </div>
 </div>

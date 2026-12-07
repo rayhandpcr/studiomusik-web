@@ -249,7 +249,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Pelanggan / Desktop / Notifikasi</div>
             <h1 class="notif-h1 font-serif">Notifikasi</h1>
-            <p class="page-subtitle">Informasi reservasi, pengingat pembayaran, dan aktivitas band.</p>
         </div>
     </div>
 </div>

@@ -54,51 +54,72 @@
             display: flex;
             min-height: 100vh;
             width: 100%;
-        }
-
-        .app-shell.no-transition .sidebar,
-        .app-shell.no-transition .sidebar-brand,
-        .app-shell.no-transition .brand-text-wrap,
-        .app-shell.no-transition .sidebar-link,
-        .app-shell.no-transition .sidebar-label {
-            transition: none !important;
+            background: #F9FAFC;
         }
 
         /* ================= COLLAPSIBLE SIDEBAR ================= */
         .sidebar {
-            width: 248px;
-            min-width: 248px;
+            width: 274px;
+            min-width: 274px;
             flex-shrink: 0;
             background: #FFFFFF;
             border-right: 1px solid rgba(71, 89, 116, 0.14);
             display: flex;
             flex-direction: column;
-            padding: 0 0 20px;
             position: sticky;
             top: 0;
             height: 100vh;
+            overflow: visible;
+            z-index: 45;
+        }
+
+        .sidebar-scroll {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            padding: 0 0 20px;
             overflow-y: auto;
             overflow-x: hidden;
-            z-index: 45;
-            transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), min-width 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .app-shell.is-animated .sidebar {
+            transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), min-width 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 18px 14px 16px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(71, 89, 116, 0.12);
+        }
+
+        .app-shell.is-animated .sidebar-header {
+            transition: padding 0.34s cubic-bezier(0.22, 1, 0.36, 1), gap 0.34s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .sidebar-brand {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 20px 18px 18px;
-            margin-bottom: 12px;
-            border-bottom: 1px solid rgba(71, 89, 116, 0.12);
+            gap: 9px;
+            min-width: 0;
+            flex: 1;
             text-decoration: none;
             overflow: hidden;
-            transition: padding 0.25s ease, gap 0.25s ease;
+        }
+
+        .app-shell.is-animated .sidebar-brand {
+            transition: gap 0.34s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .brand-badge {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
+            position: relative;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
             background: rgba(28, 53, 98, 0.07);
             border: 1px solid rgba(160, 170, 84, 0.45);
             display: inline-flex;
@@ -109,9 +130,55 @@
             transition: border-color 0.2s ease, background-color 0.2s ease;
         }
 
+        .sidebar-minimal-toggle {
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: #475974;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            padding: 0;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.28s ease;
+        }
+
+        .sidebar-minimal-toggle:hover {
+            background: rgba(28, 53, 98, 0.07);
+            color: #1C3562;
+        }
+
+        .sidebar-minimal-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .sidebar-minimal-toggle svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .brand-badge::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #A0AA54;
+            border: 2px solid #FFFFFF;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
         .brand-icon {
-            width: 19px;
-            height: 19px;
+            width: 18px;
+            height: 18px;
             color: #1C3562;
         }
 
@@ -127,14 +194,22 @@
             min-width: 0;
             white-space: nowrap;
             overflow: hidden;
-            transition: opacity 0.2s ease, width 0.25s ease;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .app-shell.is-animated .brand-text-wrap {
+            transition: opacity 0.2s ease 0.06s, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.04s, width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .brand-title {
+            font-family: var(--font-playfair);
             font-size: 17px;
             line-height: 1.2;
+            letter-spacing: -0.01em;
             color: #1C3562;
             font-weight: 700;
+            white-space: nowrap;
         }
 
         .brand-sub {
@@ -163,7 +238,7 @@
             align-items: center;
             gap: 12px;
             margin: 3px 12px;
-            padding: 10px 13px;
+            padding: 10px 16px;
             border-radius: 10px;
             color: #475974;
             font-size: 13.5px;
@@ -176,7 +251,20 @@
             border: none;
             cursor: pointer;
             text-decoration: none;
-            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+        }
+
+        .app-shell.is-animated .sidebar-link {
+            transition: background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease, gap 0.34s cubic-bezier(0.22, 1, 0.36, 1), padding 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sidebar-icon-box {
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         .sidebar-icon {
@@ -191,7 +279,13 @@
 
         .sidebar-label {
             overflow: hidden;
-            transition: opacity 0.18s ease, width 0.22s ease;
+            white-space: nowrap;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .app-shell.is-animated .sidebar-label {
+            transition: opacity 0.2s ease 0.06s, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.04s, width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .sidebar-link:not(.active):hover {
@@ -207,7 +301,6 @@
             background: rgba(28, 53, 98, 0.085);
             color: #1C3562;
             font-weight: 600;
-            padding-left: 16px;
         }
 
         .sidebar-link.active::before {
@@ -246,40 +339,86 @@
         /* Collapsed Mini-Icon Mode (Desktop >= 992px) */
         @media (min-width: 992px) {
             .app-shell.is-collapsed .sidebar {
-                width: 76px;
-                min-width: 76px;
+                width: 78px;
+                min-width: 78px;
+            }
+
+            .app-shell.is-collapsed .sidebar-header {
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                padding: 16px 0 14px;
             }
 
             .app-shell.is-collapsed .sidebar-brand {
+                flex: 0 0 auto;
                 justify-content: center;
-                padding: 20px 0 18px;
                 gap: 0;
+            }
+
+            .app-shell.is-collapsed .sidebar-minimal-toggle {
+                width: 36px;
+                height: 26px;
+                border-radius: 999px;
+                background: rgba(28, 53, 98, 0.05);
+                color: #1C3562;
+            }
+
+            .app-shell.is-collapsed .sidebar-minimal-toggle:hover {
+                background: rgba(160, 170, 84, 0.22);
+                color: #1C3562;
+            }
+
+            .app-shell.is-collapsed .sidebar-minimal-toggle svg {
+                transform: rotate(180deg);
+            }
+
+            .app-shell.is-collapsed .brand-badge::after {
+                opacity: 1;
+                transform: scale(1);
             }
 
             .app-shell.is-collapsed .brand-text-wrap {
                 opacity: 0;
+                transform: translateX(-8px);
                 width: 0;
+                transition-delay: 0s;
                 pointer-events: none;
             }
 
             .app-shell.is-collapsed .sidebar-link {
-                justify-content: center;
-                padding: 11px 0;
+                padding: 10px 16px;
                 gap: 0;
             }
 
             .app-shell.is-collapsed .sidebar-label {
                 opacity: 0;
+                transform: translateX(-8px);
                 width: 0;
+                transition-delay: 0s;
                 pointer-events: none;
             }
 
+            .app-shell.is-collapsed .sidebar-link.active {
+                background: rgba(28, 53, 98, 0.10);
+            }
+
             .app-shell.is-collapsed .sidebar-link.active::before {
-                left: 3px;
+                left: 4px;
             }
 
             .app-shell.is-collapsed .sidebar-link:not(.active):hover .sidebar-icon {
                 transform: scale(1.06);
+            }
+
+            .app-shell.is-collapsed .topbar {
+                padding: 0 44px;
+            }
+
+            .app-shell.is-collapsed .page-content {
+                max-width: 1420px;
+                padding: 28px 44px 52px;
             }
         }
 
@@ -289,21 +428,33 @@
             z-index: 90;
             background: #1C3562;
             color: #FFFFFF;
-            font-size: 12px;
-            font-weight: 500;
-            padding: 6px 11px;
-            border-radius: 7px;
-            box-shadow: 0 6px 16px rgba(28, 53, 98, 0.18);
+            font-family: var(--font-jakarta, 'Plus Jakarta Sans', sans-serif);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(28, 53, 98, 0.20);
             pointer-events: none;
             white-space: nowrap;
             opacity: 0;
-            transform: translateX(-4px);
-            transition: opacity 0.15s ease, transform 0.15s ease;
+            transform: translateY(-50%) translateX(-6px);
+            transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sidebar-tooltip::before {
+            content: '';
+            position: absolute;
+            right: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: transparent #1C3562 transparent transparent;
         }
 
         .sidebar-tooltip.is-visible {
             opacity: 1;
-            transform: translateX(0);
+            transform: translateY(-50%) translateX(0);
         }
 
         /* Mobile Backdrop */
@@ -313,12 +464,16 @@
 
         /* ================= AREA UTAMA KANAN ================= */
         .main-wrapper {
-            flex: 1;
+            flex: 1 1 auto;
             display: flex;
             flex-direction: column;
             min-width: 0;
             min-height: 100vh;
             background: #F9FAFC;
+        }
+
+        .app-shell.is-animated .main-wrapper {
+            transition: all 0.34s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         /* ================= FROSTED STICKY TOPBAR (66px) ================= */
@@ -342,6 +497,10 @@
             transition: box-shadow 0.25s ease;
         }
 
+        .app-shell.is-animated .topbar {
+            transition: padding 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+
         .topbar.is-scrolled {
             box-shadow: 0 4px 20px rgba(28, 53, 98, 0.06);
         }
@@ -349,46 +508,36 @@
         .topbar-left {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             min-width: 0;
         }
 
-        .sidebar-toggle-btn {
-            width: 38px;
-            height: 38px;
-            border-radius: 9px;
-            border: 1px solid rgba(71, 89, 116, 0.22);
-            background: #FFFFFF;
-            color: #1C3562;
-            display: inline-flex;
+        .topbar-mobile-toggle {
+            display: none;
             align-items: center;
             justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            color: #1C3562;
             cursor: pointer;
             flex-shrink: 0;
-            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            padding: 0;
+            transition: background-color 0.2s ease;
         }
 
-        .sidebar-toggle-btn:hover {
-            border-color: #1C3562;
-            background: rgba(28, 53, 98, 0.045);
-            transform: translateY(-1px);
+        .topbar-mobile-toggle:hover {
+            background: rgba(28, 53, 98, 0.06);
         }
 
-        .sidebar-toggle-btn:active {
-            transform: scale(0.96);
-        }
-
-        .sidebar-toggle-btn svg {
-            width: 18px;
-            height: 18px;
+        .topbar-mobile-toggle svg {
+            width: 19px;
+            height: 19px;
             stroke: currentColor;
-            stroke-width: 1.9;
+            stroke-width: 2;
             fill: none;
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .app-shell.is-collapsed .sidebar-toggle-btn svg {
-            transform: rotate(180deg);
         }
 
         .topbar-breadcrumb {
@@ -455,24 +604,28 @@
             transform: scale(0.98);
         }
 
-        .topbar-status-pill {
+        .role-badge-pelanggan {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
-            border-radius: 999px;
+            gap: 7px;
+            padding: 6px 14px;
             background: rgba(160, 170, 84, 0.16);
             border: 1px solid rgba(160, 170, 84, 0.45);
-            color: #4B531B;
-            font-size: 12px;
+            border-radius: 999px;
+            font-family: var(--font-jakarta, 'Plus Jakarta Sans', sans-serif);
+            font-size: 12.5px;
             font-weight: 600;
+            color: #4B531B;
+            line-height: 1;
+            white-space: nowrap;
         }
 
-        .topbar-status-dot {
+        .role-badge-pelanggan .role-dot {
             width: 7px;
             height: 7px;
-            border-radius: 50%;
+            border-radius: 999px;
             background: #A0AA54;
+            flex-shrink: 0;
         }
 
         @keyframes bellSwing {
@@ -592,6 +745,10 @@
             margin: 0 auto;
             box-sizing: border-box;
             animation: fluidFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .app-shell.is-animated .page-content {
+            transition: max-width 0.34s cubic-bezier(0.22, 1, 0.36, 1), padding 0.34s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         /* Standar Tombol Kembali & Header Aksi */
@@ -805,11 +962,15 @@
                 left: 0;
                 top: 0;
                 bottom: 0;
-                width: 256px;
-                min-width: 256px;
+                width: 274px;
+                min-width: 274px;
                 transform: translateX(-100%);
                 z-index: 60;
-                box-shadow: 4px 0 24px rgba(28, 53, 98, 0.12);
+                box-shadow: 4px 0 24px rgba(28, 53, 98, 0.14);
+            }
+
+            .topbar-mobile-toggle {
+                display: inline-flex;
             }
 
             .app-shell.mobile-open .sidebar {
@@ -820,13 +981,13 @@
                 display: block;
                 position: fixed;
                 inset: 0;
-                background: rgba(28, 53, 98, 0.28);
-                backdrop-filter: blur(2px);
-                -webkit-backdrop-filter: blur(2px);
+                background: rgba(28, 53, 98, 0.30);
+                backdrop-filter: blur(3px);
+                -webkit-backdrop-filter: blur(3px);
                 z-index: 55;
                 opacity: 0;
                 pointer-events: none;
-                transition: opacity 0.25s ease;
+                transition: opacity 0.28s ease;
             }
 
             .app-shell.mobile-open .sidebar-backdrop {
@@ -843,13 +1004,18 @@
             }
 
             .topbar-quick-btn,
-            .topbar-status-pill,
             .topbar-user-name {
                 display: none;
             }
 
             .topbar-user-pill {
                 padding: 4px;
+            }
+        }
+
+        @media (max-width: 639.98px) {
+            .role-badge-pelanggan {
+                display: none;
             }
         }
     </style>
@@ -870,7 +1036,7 @@
 
         .page-header-left {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 16px;
             min-width: 0;
         }
@@ -960,24 +1126,7 @@
             color: #1C3562 !important;
             letter-spacing: -0.015em !important;
             line-height: 1.2 !important;
-            margin: 0 0 6px !important;
-        }
-
-        .page-subtitle,
-        .cost-sub,
-        .show-sub,
-        .pay-sub,
-        .hist-sub,
-        .ext-page-sub,
-        .notif-sub,
-        .profile-sub {
-            font-family: var(--font-montserrat) !important;
-            font-size: 13.5px !important;
-            font-weight: 400 !important;
-            line-height: 1.55 !important;
-            color: #475974 !important;
             margin: 0 !important;
-            max-width: 720px;
         }
 
         .page-content h2,
@@ -1160,6 +1309,25 @@
             outline: none;
         }
 
+        .page-content [class*="-grid"] > *,
+        .page-content [class*="grid-"] > * {
+            min-width: 0;
+        }
+
+        .table-container,
+        .table-responsive,
+        .split-table-wrap,
+        .ext-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            box-sizing: border-box;
+        }
+
+        .page-content table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
         tbody tr {
             transition: background-color 0.18s ease;
         }
@@ -1256,7 +1424,7 @@
         $userInitial = strtoupper(mb_substr(trim($userName), 0, 1));
     @endphp
 
-    <div class="app-shell no-transition" id="appShell">
+    <div class="app-shell" id="appShell">
         <script>
             (function () {
                 try {
@@ -1271,103 +1439,134 @@
 
         <!-- ================= SIDEBAR KIRI ================= -->
         <aside class="sidebar" id="appSidebar">
-            <!-- Header Brand -->
-            <a href="{{ route('landing') }}" class="sidebar-brand">
-                <div class="brand-badge">
-                    <svg class="brand-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13" />
-                        <circle cx="6" cy="18" r="3" />
-                        <circle cx="18" cy="16" r="3" />
-                    </svg>
-                </div>
-                <div class="brand-text-wrap">
-                    <div class="brand-title font-serif">Studio Musik Positif</div>
-                    <div class="brand-sub">Area pelanggan</div>
-                </div>
-            </a>
+            <div class="sidebar-scroll">
+                <!-- Header Brand & Tombol Minimalis -->
+                <div class="sidebar-header">
+                    <a href="{{ route('landing') }}" class="sidebar-brand">
+                        <div class="brand-badge">
+                            <svg class="brand-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13" />
+                                <circle cx="6" cy="18" r="3" />
+                                <circle cx="18" cy="16" r="3" />
+                            </svg>
+                        </div>
+                        <div class="brand-text-wrap">
+                            <div class="brand-title font-serif">Studio Musik Positif</div>
+                            <div class="brand-sub">Area pelanggan</div>
+                        </div>
+                    </a>
 
-            <!-- Menu Navigasi Utama -->
-            <nav class="sidebar-menu">
-                <a href="{{ route('dashboard') }}" data-tooltip="Dashboard" class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                    <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="7" height="7" rx="1.5" />
-                        <rect x="14" y="3" width="7" height="7" rx="1.5" />
-                        <rect x="14" y="14" width="7" height="7" rx="1.5" />
-                        <rect x="3" y="14" width="7" height="7" rx="1.5" />
-                    </svg>
-                    <span class="sidebar-label">Dashboard</span>
-                </a>
-                <a href="{{ route('reservations.create') }}" data-tooltip="Reservasi baru" class="sidebar-link {{ request()->routeIs('reservations.create') ? 'active' : '' }}">
-                    <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2" />
-                        <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4" />
-                    </svg>
-                    <span class="sidebar-label">Reservasi baru</span>
-                </a>
-                <a href="{{ route('reservations.index') }}" data-tooltip="Reservasi saya" class="sidebar-link {{ request()->routeIs('reservations.index') ? 'active' : '' }}">
-                    <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2" />
-                        <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" />
-                    </svg>
-                    <span class="sidebar-label">Reservasi saya</span>
-                </a>
-                <a href="{{ route('extensions.create') }}" data-tooltip="Ajukan perpanjangan" class="sidebar-link {{ request()->routeIs('extensions.*') ? 'active' : '' }}">
-                    <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="9" />
-                        <path d="M12 7v5l3 2" />
-                    </svg>
-                    <span class="sidebar-label">Ajukan perpanjangan</span>
-                </a>
-                <a href="{{ route('cost-splits.index') }}" data-tooltip="Pembagian biaya" class="sidebar-link {{ request()->routeIs('cost-splits.*') ? 'active' : '' }}">
-                    <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                        <circle cx="9" cy="7" r="4" />
-                        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-                    </svg>
-                    <span class="sidebar-label">Pembagian biaya</span>
-                </a>
-                <a href="{{ route('notifications.index') }}" data-tooltip="Notifikasi" class="sidebar-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}">
-                    <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                    </svg>
-                    <span class="sidebar-label">Notifikasi</span>
-                </a>
-                <a href="{{ route('history.index') }}" data-tooltip="Riwayat" class="sidebar-link {{ request()->routeIs('history*') ? 'active' : '' }}">
-                    <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                        <path d="M3 3v5h5M12 7v5l3 2" />
-                    </svg>
-                    <span class="sidebar-label">Riwayat</span>
-                </a>
-            </nav>
-
-            <div class="sidebar-divider"></div>
-
-            <!-- Menu Utilitas Bawah -->
-            <div class="sidebar-bottom">
-                <a href="{{ route('profile.edit') }}" data-tooltip="Pengaturan akun" class="sidebar-link {{ request()->routeIs('profile.*') ? 'active' : '' }}">
-                    <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="8" r="4" />
-                        <path d="M20 21a8 8 0 1 0-16 0" />
-                    </svg>
-                    <span class="sidebar-label">Pengaturan akun</span>
-                </a>
-                <a href="{{ route('landing') }}" data-tooltip="Kembali ke beranda" class="sidebar-link">
-                    <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M19 12H5M12 19l-7-7 7-7" />
-                    </svg>
-                    <span class="sidebar-label">Kembali ke beranda</span>
-                </a>
-                <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
-                    @csrf
-                    <button type="submit" data-tooltip="Keluar" class="sidebar-link btn-sidebar-logout">
-                        <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+                    <button type="button" id="sidebarMinimalToggle" class="sidebar-minimal-toggle" title="Buka / Tutup Sidebar (Ctrl+B)" aria-label="Buka atau tutup sidebar" aria-expanded="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m11 17-5-5 5-5" />
+                            <path d="m18 17-5-5 5-5" />
                         </svg>
-                        <span class="sidebar-label">Keluar</span>
                     </button>
-                </form>
+                </div>
+
+                <!-- Menu Navigasi Utama -->
+                <nav class="sidebar-menu">
+                    <a href="{{ route('dashboard') }}" data-tooltip="Dashboard" class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                        <span class="sidebar-icon-box">
+                            <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Dashboard</span>
+                    </a>
+                    <a href="{{ route('reservations.create') }}" data-tooltip="Reservasi baru" class="sidebar-link {{ request()->routeIs('reservations.create') ? 'active' : '' }}">
+                        <span class="sidebar-icon-box">
+                            <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" />
+                                <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4" />
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Reservasi baru</span>
+                    </a>
+                    <a href="{{ route('reservations.index') }}" data-tooltip="Reservasi saya" class="sidebar-link {{ request()->routeIs('reservations.index') ? 'active' : '' }}">
+                        <span class="sidebar-icon-box">
+                            <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" />
+                                <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" />
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Reservasi saya</span>
+                    </a>
+                    <a href="{{ route('extensions.create') }}" data-tooltip="Ajukan perpanjangan" class="sidebar-link {{ request()->routeIs('extensions.*') ? 'active' : '' }}">
+                        <span class="sidebar-icon-box">
+                            <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 7v5l3 2" />
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Ajukan perpanjangan</span>
+                    </a>
+                    <a href="{{ route('cost-splits.index') }}" data-tooltip="Pembagian biaya" class="sidebar-link {{ request()->routeIs('cost-splits.*') ? 'active' : '' }}">
+                        <span class="sidebar-icon-box">
+                            <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Pembagian biaya</span>
+                    </a>
+                    <a href="{{ route('notifications.index') }}" data-tooltip="Notifikasi" class="sidebar-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}">
+                        <span class="sidebar-icon-box">
+                            <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Notifikasi</span>
+                    </a>
+                    <a href="{{ route('history.index') }}" data-tooltip="Riwayat" class="sidebar-link {{ request()->routeIs('history*') ? 'active' : '' }}">
+                        <span class="sidebar-icon-box">
+                            <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                                <path d="M3 3v5h5M12 7v5l3 2" />
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Riwayat</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-divider"></div>
+
+                <!-- Menu Utilitas Bawah -->
+                <div class="sidebar-bottom">
+                    <a href="{{ route('profile.edit') }}" data-tooltip="Pengaturan akun" class="sidebar-link {{ request()->routeIs('profile.*') ? 'active' : '' }}">
+                        <span class="sidebar-icon-box">
+                            <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="4" />
+                                <path d="M20 21a8 8 0 1 0-16 0" />
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Pengaturan akun</span>
+                    </a>
+                    <a href="{{ route('landing') }}" data-tooltip="Kembali ke beranda" class="sidebar-link">
+                        <span class="sidebar-icon-box">
+                            <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg>
+                        </span>
+                        <span class="sidebar-label">Kembali ke beranda</span>
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
+                        @csrf
+                        <button type="submit" data-tooltip="Keluar" class="sidebar-link btn-sidebar-logout">
+                            <span class="sidebar-icon-box">
+                                <svg class="sidebar-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+                                </svg>
+                            </span>
+                            <span class="sidebar-label">Keluar</span>
+                        </button>
+                    </form>
+                </div>
             </div>
         </aside>
 
@@ -1376,10 +1575,11 @@
             <!-- Sticky Frosted Topbar (66px) -->
             <header class="topbar" id="appTopbar">
                 <div class="topbar-left">
-                    <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn" title="Buka / Tutup Sidebar" aria-label="Toggle Sidebar">
-                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="3" width="18" height="18" rx="2" />
-                            <path d="M9 3v18" />
+                    <button type="button" id="mobileSidebarToggle" class="topbar-mobile-toggle" title="Buka Menu" aria-label="Buka menu navigasi" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="4" y1="6" x2="20" y2="6" />
+                            <line x1="4" y1="12" x2="20" y2="12" />
+                            <line x1="4" y1="18" x2="20" y2="18" />
                         </svg>
                     </button>
                     <div class="topbar-breadcrumb">
@@ -1396,19 +1596,10 @@
                 </div>
 
                 <div class="topbar-right">
-                    @if (!request()->routeIs('reservations.create'))
-                        <a href="{{ route('reservations.create') }}" class="topbar-quick-btn">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 5v14M5 12h14" />
-                            </svg>
-                            <span>Reservasi baru</span>
-                        </a>
-                    @else
-                        <span class="topbar-status-pill">
-                            <span class="topbar-status-dot"></span>
-                            <span>Pelanggan Terverifikasi</span>
-                        </span>
-                    @endif
+                    <span class="role-badge-pelanggan">
+                        <span class="role-dot"></span>
+                        Pelanggan
+                    </span>
 
                     @php
                         $unreadNotifCount = auth()->check()
@@ -1462,34 +1653,80 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const shell = document.getElementById('appShell');
-            const toggleBtn = document.getElementById('sidebarToggleBtn');
+            const minimalToggle = document.getElementById('sidebarMinimalToggle');
+            const mobileToggle = document.getElementById('mobileSidebarToggle');
             const backdrop = document.getElementById('sidebarBackdrop');
             const topbar = document.getElementById('appTopbar');
             const tooltip = document.getElementById('sidebarTooltip');
             const sidebarLinks = document.querySelectorAll('.sidebar-link[data-tooltip]');
 
+            function syncAriaExpanded() {
+                const isDesktopExpanded = !shell.classList.contains('is-collapsed');
+                const isMobileOpen = shell.classList.contains('mobile-open');
+                if (minimalToggle) {
+                    minimalToggle.setAttribute('aria-expanded', (window.innerWidth >= 992 ? isDesktopExpanded : isMobileOpen) ? 'true' : 'false');
+                }
+                if (mobileToggle) {
+                    mobileToggle.setAttribute('aria-expanded', isMobileOpen ? 'true' : 'false');
+                }
+            }
+
+            function closeMobileDrawer() {
+                shell.classList.remove('mobile-open');
+                document.body.style.overflow = '';
+                syncAriaExpanded();
+            }
+
+            function toggleSidebar() {
+                if (window.innerWidth >= 992) {
+                    const collapsed = shell.classList.toggle('is-collapsed');
+                    if (!collapsed && tooltip) {
+                        tooltip.classList.remove('is-visible');
+                    }
+                    try {
+                        localStorage.setItem('smp_sidebar_collapsed', collapsed ? '1' : '0');
+                    } catch (e) {}
+                } else {
+                    const isOpen = shell.classList.toggle('mobile-open');
+                    document.body.style.overflow = isOpen ? 'hidden' : '';
+                }
+                syncAriaExpanded();
+            }
+
+            syncAriaExpanded();
+
             requestAnimationFrame(() => {
-                shell.classList.remove('no-transition');
+                shell.classList.add('is-animated');
             });
 
-            if (toggleBtn) {
-                toggleBtn.addEventListener('click', function () {
-                    if (window.innerWidth >= 992) {
-                        const collapsed = shell.classList.toggle('is-collapsed');
-                        try {
-                            localStorage.setItem('smp_sidebar_collapsed', collapsed ? '1' : '0');
-                        } catch (e) {}
-                    } else {
-                        shell.classList.toggle('mobile-open');
-                    }
-                });
+            if (minimalToggle) {
+                minimalToggle.addEventListener('click', toggleSidebar);
+            }
+
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', toggleSidebar);
             }
 
             if (backdrop) {
-                backdrop.addEventListener('click', function () {
-                    shell.classList.remove('mobile-open');
-                });
+                backdrop.addEventListener('click', closeMobileDrawer);
             }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && shell.classList.contains('mobile-open')) {
+                    closeMobileDrawer();
+                } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+                    e.preventDefault();
+                    toggleSidebar();
+                }
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 992 && shell.classList.contains('mobile-open')) {
+                    closeMobileDrawer();
+                } else {
+                    syncAriaExpanded();
+                }
+            });
 
             function handleTopbarScroll() {
                 if (topbar) {
@@ -1499,14 +1736,14 @@
             window.addEventListener('scroll', handleTopbarScroll, { passive: true });
             handleTopbarScroll();
 
-            // Tooltip saat sidebar collapsed
+            // Tooltip berpanah saat sidebar collapsed
             sidebarLinks.forEach(link => {
                 link.addEventListener('mouseenter', function () {
                     if (window.innerWidth >= 992 && shell.classList.contains('is-collapsed')) {
                         const rect = this.getBoundingClientRect();
                         tooltip.textContent = this.getAttribute('data-tooltip');
-                        tooltip.style.left = (rect.right + 12) + 'px';
-                        tooltip.style.top = (rect.top + (rect.height / 2) - (tooltip.offsetHeight / 2 || 14)) + 'px';
+                        tooltip.style.left = (rect.right + 14) + 'px';
+                        tooltip.style.top = (rect.top + (rect.height / 2)) + 'px';
                         tooltip.classList.add('is-visible');
                     }
                 });

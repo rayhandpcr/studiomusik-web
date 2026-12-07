@@ -377,7 +377,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Pelanggan / Desktop / Pembagian Biaya</div>
             <h1 class="cost-h1 font-serif">Pembagian Biaya</h1>
-            <p class="page-subtitle">Catat kontribusi anggota band dan pantau biaya yang sudah terkumpul.</p>
         </div>
     </div>
 </div>

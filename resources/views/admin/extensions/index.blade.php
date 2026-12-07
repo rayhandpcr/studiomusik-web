@@ -364,7 +364,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Admin / Desktop / Kelola Perpanjangan</div>
             <h1 class="ext-h1 font-serif">Kelola Perpanjangan</h1>
-            <p class="page-subtitle">Periksa ketersediaan jam tambahan sebelum menyetujui atau menolak pengajuan.</p>
         </div>
     </div>
 </div>

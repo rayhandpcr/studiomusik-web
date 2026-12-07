@@ -239,7 +239,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Admin / Desktop / Notifikasi Admin</div>
             <h1 class="notif-h1 font-serif">Notifikasi Admin</h1>
-            <p class="page-subtitle">Pemberitahuan operasional, reservasi baru, pembayaran, dan permintaan perpanjangan.</p>
         </div>
     </div>
 </div>

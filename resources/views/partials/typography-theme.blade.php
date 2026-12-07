@@ -7,7 +7,7 @@
         color: #334155;
     }
 
-    p:not(.eyebrow):not(.page-subtitle):not(.hero-desc):not(.hero-meta):not(.sec-sub):not(.auth-sub):not(.card-sub):not(.footer-brand):not(.footer-tag):not(.footer-copy):not(.dash-sub):not(.users-sub):not(.studios-sub):not(.res-sub):not(.ext-sub):not(.notif-sub):not(.profile-sub):not(.cost-sub):not(.show-sub):not(.pay-sub):not(.hist-sub):not(.ext-page-sub),
+    p:not(.eyebrow):not(.hero-desc):not(.hero-meta):not(.sec-sub):not(.auth-sub):not(.card-sub):not(.footer-brand):not(.footer-tag):not(.footer-copy),
     .feat-desc,
     .studio-desc,
     .loc-info,
@@ -183,19 +183,6 @@
     .pay-eyebrow,
     .hist-eyebrow,
     .ext-page-eyebrow,
-    .page-subtitle,
-    .dash-sub,
-    .users-sub,
-    .studios-sub,
-    .res-sub,
-    .ext-sub,
-    .notif-sub,
-    .profile-sub,
-    .cost-sub,
-    .show-sub,
-    .pay-sub,
-    .hist-sub,
-    .ext-page-sub,
     .sec-sub,
     .hero-desc,
     .brand-sub,
@@ -208,7 +195,6 @@
         color: #475974 !important;
     }
 
-    .page-subtitle,
     .sec-sub,
     .hero-desc {
         font-size: 13.5px !important;

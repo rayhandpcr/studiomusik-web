@@ -234,7 +234,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Admin / Desktop / Kelola Reservasi / Ubah</div>
             <h1 class="res-h1 font-serif">Ubah Reservasi &middot; {{ $reservation->booking_code }}</h1>
-            <p class="page-subtitle">Perbarui jadwal, status reservasi, metode pembayaran, atau catatan admin.</p>
         </div>
     </div>
 </div>

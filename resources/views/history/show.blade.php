@@ -47,6 +47,7 @@
 
     /* Kartu & Grid 2 Kolom */
     .cust-card {
+        min-width: 0;
         background: #FFFFFF;
         border: 1px solid rgba(71, 89, 116, 0.18);
         border-radius: 10px;
@@ -265,7 +266,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Pelanggan / Desktop / Riwayat Reservasi / Detail</div>
             <h1 class="hist-h1 font-serif">Detail Riwayat {{ $reservation->booking_code }}</h1>
-            <p class="page-subtitle">Rincian sesi latihan yang telah selesai, bukti pembayaran, dan linimasa aktivitas reservasi.</p>
         </div>
     </div>
 </div>

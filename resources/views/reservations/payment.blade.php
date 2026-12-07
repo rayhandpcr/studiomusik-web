@@ -359,7 +359,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Pelanggan / Desktop / Pembayaran</div>
             <h1 class="pay-h1 font-serif">Pembayaran Reservasi {{ $reservation->booking_code }}</h1>
-            <p class="page-subtitle">Selesaikan pembayaran untuk mengonfirmasi jadwal sesi latihanmu.</p>
         </div>
     </div>
 </div>

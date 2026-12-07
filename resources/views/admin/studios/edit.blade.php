@@ -257,7 +257,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Admin / Desktop / Kelola Studio / Ubah</div>
             <h1 class="studios-h1 font-serif">Ubah Studio &middot; {{ $studio->name }}</h1>
-            <p class="page-subtitle">Perbarui spesifikasi studio, tarif per jam, kapasitas, atau status ketersediaannya.</p>
         </div>
     </div>
 </div>

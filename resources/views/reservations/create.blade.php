@@ -68,6 +68,7 @@
     }
 
     .left-col {
+        min-width: 0;
         display: flex;
         flex-direction: column;
         gap: 20px;
@@ -213,11 +214,29 @@
         color: #1C3562;
     }
 
+    .slot-subtitle {
+        margin-top: 6px;
+        margin-bottom: 18px;
+        font-family: var(--font-jakarta, 'Plus Jakarta Sans', sans-serif);
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: #475974;
+    }
+
+    .slot-subtitle .num {
+        font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0;
+        margin: 0 2px;
+        color: #1C3562;
+        font-weight: 500;
+    }
+
     /* Grid Slot Jam */
     .slots-grid {
         display: grid;
         grid-template-columns: repeat(6, 1fr);
-        gap: 8px;
+        gap: 12px;
         margin-bottom: 16px;
     }
 
@@ -350,6 +369,7 @@
 
     /* Kolom Kanan: Ringkasan Biaya */
     .summary-card {
+        min-width: 0;
         background: #FFFFFF;
         border: 1px solid rgba(71, 89, 116, 0.18);
         box-shadow: 0 1px 3px rgba(28, 53, 98, 0.05);
@@ -467,9 +487,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Pelanggan / Desktop / Reservasi Baru</div>
             <h1 class="page-h1 font-serif">Reservasi Baru</h1>
-            <p class="page-subtitle">
-                Pilih studio, tanggal, dan slot jam untuk sesi latihanmu.
-            </p>
 
             <!-- Indikator Langkah (Stepper) -->
             <div class="stepper">
@@ -552,8 +569,8 @@
             <!-- Kartu 2: Pilih Slot Jam -->
             <div class="card">
                 <h2 class="card-h2 font-serif">Pilih Slot Jam</h2>
-                <div class="card-sub">
-                    <span id="slotDateText">16 November 2026</span> &middot; setiap slot berdurasi 1 jam.
+                <div class="slot-subtitle">
+                    <span id="slotDateText" class="num">{{ \Carbon\Carbon::parse(old('reservation_date', date('Y-m-d')))->translatedFormat('j F Y') }}</span> &nbsp;&middot;&nbsp; setiap slot berdurasi <span class="num">1</span> jam.
                 </div>
 
                 <!-- Grid Slot Jam (10.00 - 22.00) -->

@@ -159,7 +159,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Admin / Desktop / Kelola Pengguna / Tambah</div>
             <h1 class="users-h1 font-serif">Tambah Pengguna</h1>
-            <p class="page-subtitle">Tambahkan akun pelanggan atau admin baru ke dalam sistem.</p>
         </div>
     </div>
 </div>

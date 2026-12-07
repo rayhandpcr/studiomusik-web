@@ -219,7 +219,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Pelanggan / Desktop / Riwayat Reservasi</div>
             <h1 class="hist-h1 font-serif">Riwayat Reservasi</h1>
-            <p class="page-subtitle">Arsip sesi latihan dan rincian transaksi yang sudah selesai.</p>
         </div>
     </div>
 </div>

@@ -7,12 +7,14 @@
     /* Grid 3 Kartu Statistik */
     .dash-stats-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        width: 100%;
         margin-bottom: 24px;
     }
 
     .stat-box {
+        min-width: 0;
         background: #FFFFFF;
         border: 1px solid rgba(71, 89, 116, 0.18);
         box-shadow: 0 1px 3px rgba(28, 53, 98, 0.05);
@@ -53,16 +55,19 @@
         color: #475974;
     }
 
-    /* Grid 2 Kolom Baris 2 */
+    /* Baris 2: Kartu Jadwal Terdekat Lebar Penuh */
     .dash-row-2 {
         display: grid;
-        grid-template-columns: 1.75fr 1fr;
+        grid-template-columns: 1fr;
+        width: 100%;
         gap: 16px;
         margin-bottom: 24px;
     }
 
     /* Kartu Jadwal Terdekat */
     .nearest-card {
+        width: 100%;
+        box-sizing: border-box;
         background: #FFFFFF;
         border: 1px solid rgba(71, 89, 116, 0.18);
         box-shadow: 0 1px 3px rgba(28, 53, 98, 0.05);
@@ -129,57 +134,6 @@
         display: flex;
         align-items: center;
         gap: 12px;
-    }
-
-    /* Kartu Notifikasi */
-    .notif-card {
-        background: #FFFFFF;
-        border: 1px solid rgba(71, 89, 116, 0.18);
-        box-shadow: 0 1px 3px rgba(28, 53, 98, 0.05);
-        border-radius: 10px;
-        padding: 24px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-    }
-
-    .notif-list {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        margin-top: 16px;
-        margin-bottom: 20px;
-    }
-
-    .notif-item {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid rgba(71, 89, 116, 0.12);
-    }
-
-    .notif-item:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-    }
-
-    .notif-title {
-        font-size: 13px;
-        font-weight: 600;
-        color: #1C3562;
-    }
-
-    .notif-desc {
-        font-size: 12px;
-        color: #475974;
-        line-height: 1.45;
-    }
-
-    .notif-time {
-        font-size: 11px;
-        color: rgba(71, 89, 116, 0.7);
-        margin-top: 2px;
     }
 
     /* Tabel Reservasi Terbaru */
@@ -288,10 +242,6 @@
         color: #1C3562;
     }
 
-    .table-bottom-btn {
-        margin-top: 20px;
-    }
-
     /* Responsive */
     @media (max-width: 960px) {
         .dash-stats-grid {
@@ -301,6 +251,40 @@
         .dash-row-2 {
             grid-template-columns: 1fr;
         }
+    }
+
+    /* Pil Sapaan Waktu Dinamis */
+    .dashboard-greeting {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+        padding: 5px 13px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(160, 170, 84, 0.42);
+        border-radius: 999px;
+        font-family: var(--font-jakarta, 'Plus Jakarta Sans', sans-serif);
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.4;
+        color: #475974;
+        box-shadow: 0 1px 4px rgba(28, 53, 98, 0.04);
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-greeting .greeting-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #7D8738;
+        flex-shrink: 0;
+    }
+
+    .dashboard-greeting .greeting-user {
+        font-weight: 600;
+        color: #1C3562;
+        text-transform: capitalize;
     }
 </style>
 @endsection
@@ -326,18 +310,20 @@
         return $dt->day . ' ' . $monthName . ' ' . $dt->year;
     };
 
-    $hour = now('Asia/Jakarta')->hour;
-    if ($hour >= 4 && $hour < 11) {
+    $jakartaHour = now('Asia/Jakarta')->hour;
+    if ($jakartaHour >= 4 && $jakartaHour < 11) {
         $greeting = 'Selamat pagi';
-    } elseif ($hour >= 11 && $hour < 15) {
+        $greetingPeriod = 'pagi';
+    } elseif ($jakartaHour >= 11 && $jakartaHour < 15) {
         $greeting = 'Selamat siang';
-    } elseif ($hour >= 15 && $hour < 18) {
+        $greetingPeriod = 'siang';
+    } elseif ($jakartaHour >= 15 && $jakartaHour < 18) {
         $greeting = 'Selamat sore';
+        $greetingPeriod = 'sore';
     } else {
         $greeting = 'Selamat malam';
+        $greetingPeriod = 'malam';
     }
-
-    $customerFirstName = ucfirst(explode(' ', auth()->user()->name)[0]);
 @endphp
 
 <!-- ================= 1. HEADER HALAMAN ================= -->
@@ -354,9 +340,31 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Pelanggan / Desktop / Dashboard</div>
             <h1 class="page-h1 font-serif">Dashboard Pelanggan</h1>
-            <p class="page-subtitle">
-                <span id="dynamicGreeting">{{ $greeting }}</span>, {{ $customerFirstName }}. Berikut ringkasan aktivitas dan jadwal latihanmu.
-            </p>
+            <div class="dashboard-greeting" id="dashboardGreeting">
+                <span class="greeting-icon" id="greetingIcon" aria-hidden="true">
+                    @if ($greetingPeriod === 'pagi')
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v4M4.93 10.93l1.41 1.41M2 18h2M20 18h2M17.66 12.34l1.41-1.41M22 22H2M8 6l4-4 4 4M16 18a4 4 0 0 0-8 0" />
+                        </svg>
+                    @elseif ($greetingPeriod === 'siang')
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                        </svg>
+                    @elseif ($greetingPeriod === 'sore')
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 10V2M4.93 10.93l1.41 1.41M2 18h2M20 18h2M17.66 12.34l1.41-1.41M22 22H2M16 6l-4 4-4-4M16 18a4 4 0 0 0-8 0" />
+                        </svg>
+                    @else
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                    @endif
+                </span>
+                <span>
+                    <span id="greetingText">{{ $greeting }}</span>, <strong class="greeting-user">{{ auth()->user()->name }}</strong> &middot; Siap bermusik hari ini?
+                </span>
+            </div>
         </div>
     </div>
 </div>
@@ -385,9 +393,9 @@
     </div>
 </div>
 
-<!-- ================= 3. BARIS 2: GRID 2 KOLOM (Jadwal Terdekat + Notifikasi) ================= -->
+<!-- ================= 3. BARIS 2: JADWAL TERDEKAT (LEBAR PENUH) ================= -->
 <div class="dash-row-2">
-    <!-- Kartu Kiri: Jadwal Terdekat -->
+    <!-- Kartu Jadwal Terdekat -->
     <div class="nearest-card" id="jadwal-terdekat">
         <div>
             <div class="nearest-header">
@@ -456,30 +464,6 @@
             @endif
             <a href="{{ route('reservations.create') }}" class="btn-amber">
                 Reservasi baru
-            </a>
-        </div>
-    </div>
-
-    <!-- Kartu Kanan: Notifikasi Terbaru -->
-    <div class="notif-card" id="notifikasi-terbaru">
-        <div>
-            <h2 class="card-h2 font-serif">Notifikasi Terbaru</h2>
-            <div class="card-sub" style="margin-bottom: 12px;">Pembaruan aktivitas reservasi</div>
-
-            <div class="notif-list">
-                @foreach ($notifications as $notif)
-                    <div class="notif-item">
-                        <div class="notif-title">{{ $notif['title'] }}</div>
-                        <div class="notif-desc">{{ $notif['desc'] }}</div>
-                        <div class="notif-time">{{ $notif['time'] }}</div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-
-        <div>
-            <a href="{{ route('notifications.index') }}" class="btn-dark" style="width: 100%; display: flex; justify-content: center;">
-                Semua notifikasi
             </a>
         </div>
     </div>
@@ -624,12 +608,6 @@
                 </tbody>
             </table>
         </div>
-
-        <div class="table-bottom-btn">
-            <a href="{{ route('reservations.index') }}" class="btn-dark">
-                Lihat semua reservasi
-            </a>
-        </div>
     @endif
 </div>
 @endsection
@@ -637,19 +615,36 @@
 @section('page_js')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const greetingEl = document.getElementById('dynamicGreeting');
-        if (greetingEl) {
-            const currentHour = new Date().getHours();
-            let dynamicGreet = 'Selamat malam';
-            if (currentHour >= 4 && currentHour < 11) {
-                dynamicGreet = 'Selamat pagi';
-            } else if (currentHour >= 11 && currentHour < 15) {
-                dynamicGreet = 'Selamat siang';
-            } else if (currentHour >= 15 && currentHour < 18) {
-                dynamicGreet = 'Selamat sore';
-            }
-            greetingEl.textContent = dynamicGreet;
+        const greetingTextEl = document.getElementById('greetingText');
+        const greetingIconEl = document.getElementById('greetingIcon');
+        if (!greetingTextEl || !greetingIconEl) {
+            return;
         }
+
+        const icons = {
+            pagi: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M4.93 10.93l1.41 1.41M2 18h2M20 18h2M17.66 12.34l1.41-1.41M22 22H2M8 6l4-4 4 4M16 18a4 4 0 0 0-8 0" /></svg>',
+            siang: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>',
+            sore: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10V2M4.93 10.93l1.41 1.41M2 18h2M20 18h2M17.66 12.34l1.41-1.41M22 22H2M16 6l-4 4-4-4M16 18a4 4 0 0 0-8 0" /></svg>',
+            malam: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>'
+        };
+
+        const hour = new Date().getHours();
+        let text = 'Selamat malam';
+        let period = 'malam';
+
+        if (hour >= 4 && hour < 11) {
+            text = 'Selamat pagi';
+            period = 'pagi';
+        } else if (hour >= 11 && hour < 15) {
+            text = 'Selamat siang';
+            period = 'siang';
+        } else if (hour >= 15 && hour < 18) {
+            text = 'Selamat sore';
+            period = 'sore';
+        }
+
+        greetingTextEl.textContent = text;
+        greetingIconEl.innerHTML = icons[period];
     });
 </script>
 @endsection

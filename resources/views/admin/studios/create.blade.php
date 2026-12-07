@@ -257,7 +257,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Admin / Desktop / Kelola Studio / Tambah</div>
             <h1 class="studios-h1 font-serif">Tambah Studio</h1>
-            <p class="page-subtitle">Tambahkan ruang studio musik baru, tarif per jam, kapasitas, dan fasilitas peralatannya.</p>
         </div>
     </div>
 </div>

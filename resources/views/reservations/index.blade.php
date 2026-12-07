@@ -340,14 +340,17 @@
         cursor: not-allowed;
     }
 
-    /* Grid 2 Kartu Info Bawah */
+    /* Kartu Info Bawah Lebar Penuh */
     .res-info-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
+        width: 100%;
         gap: 18px;
     }
 
     .info-card {
+        width: 100%;
+        box-sizing: border-box;
         background: #FFFFFF;
         border: 1px solid rgba(71, 89, 116, 0.18);
         box-shadow: 0 1px 3px rgba(28, 53, 98, 0.05);
@@ -383,10 +386,6 @@
     }
 
     @media (max-width: 900px) {
-        .res-info-grid {
-            grid-template-columns: 1fr;
-        }
-
         .filter-bar {
             flex-direction: column;
             align-items: stretch;
@@ -434,9 +433,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Pelanggan / Desktop / Reservasi Saya</div>
             <h1 class="page-h1 font-serif">Reservasi Saya</h1>
-            <p class="page-subtitle">
-                Kelola jadwal latihan, pantau status pembayaran, dan ajukan perpanjangan jam studio musikmu.
-            </p>
         </div>
     </div>
 
@@ -710,30 +706,6 @@
 
         <a href="{{ route('reservations.create') }}" class="btn-dark info-card-btn">
             Reservasi jadwal baru
-        </a>
-    </div>
-
-    <!-- Kartu 2: Ketentuan Perpanjangan Jam Latihan -->
-    <div class="info-card">
-        <div class="info-card-header">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <h3 class="info-card-title">Ketentuan Perpanjangan Jam Latihan</h3>
-        </div>
-
-        <p class="info-card-text">
-            Ingin menambah waktu latihan? Kamu dapat mengajukan perpanjangan durasi (+1 hingga +3 jam) secara mandiri lewat sistem ini, dengan syarat:
-        </p>
-
-        <ul style="font-size: 12px; color: #475974; padding-left: 18px; line-height: 1.6;">
-            <li>Status reservasi telah <strong>dikonfirmasi</strong> oleh pihak studio.</li>
-            <li>Slot jam berikutnya pada studio yang sama masih <strong>kosong (belum dipesan)</strong>.</li>
-            <li>Tidak melampaui jam operasional studio (maksimal hingga pukul 24.00).</li>
-        </ul>
-
-        <a href="{{ route('extensions.create') }}" class="btn-amber info-card-btn">
-            Ajukan perpanjangan sekarang
         </a>
     </div>
 </div>

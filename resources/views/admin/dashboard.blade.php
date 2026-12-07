@@ -133,12 +133,14 @@
     /* Grid Statistik 4 Kolom */
     .stats-grid-4 {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        width: 100%;
         margin-bottom: 22px;
     }
 
     .stat-card {
+        min-width: 0;
         background: #FFFFFF;
         border: 1px solid rgba(71, 89, 116, 0.18);
         border-radius: 10px;
@@ -336,9 +338,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Admin / Desktop</div>
             <h1 class="dash-h1 font-serif">Dashboard Admin</h1>
-            <p class="page-subtitle">
-                {{ $showAll ? 'Ringkasan operasional dan seluruh jadwal studio dari waktu ke waktu.' : 'Ringkasan operasional dan jadwal studio pada tanggal yang dipilih.' }}
-            </p>
         </div>
     </div>
 

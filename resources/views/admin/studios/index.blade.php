@@ -449,7 +449,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Admin / Desktop / Kelola Studio</div>
             <h1 class="studios-h1 font-serif">Kelola Studio</h1>
-            <p class="page-subtitle">Atur ruang studio, tarif per jam, kapasitas, peralatan, dan ketersediaannya.</p>
         </div>
     </div>
 

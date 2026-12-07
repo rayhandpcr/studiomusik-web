@@ -289,7 +289,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Pelanggan / Desktop / Pengaturan Akun</div>
             <h1 class="profile-h1 font-serif">Pengaturan Akun</h1>
-            <p class="page-subtitle">Kelola informasi data diri dan keamanan kata sandi akunmu.</p>
         </div>
     </div>
 </div>

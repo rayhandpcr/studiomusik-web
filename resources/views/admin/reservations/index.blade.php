@@ -417,7 +417,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Admin / Desktop / Kelola Reservasi</div>
             <h1 class="res-h1 font-serif">Kelola Reservasi</h1>
-            <p class="page-subtitle">Tinjau jadwal, verifikasi pembayaran, dan ubah data reservasi pelanggan.</p>
         </div>
     </div>
 

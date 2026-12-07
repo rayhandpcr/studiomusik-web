@@ -371,7 +371,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Admin / Desktop / Kelola Pengguna</div>
             <h1 class="users-h1 font-serif">Kelola Pengguna</h1>
-            <p class="page-subtitle">Kelola akun pelanggan, hak akses, dan status pengguna.</p>
         </div>
     </div>
 

@@ -176,7 +176,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Admin / Desktop / Kelola Pengguna / Ubah</div>
             <h1 class="users-h1 font-serif">Ubah Pengguna &middot; {{ $user->name }}</h1>
-            <p class="page-subtitle">Perbarui informasi akun pengguna. Perubahan tidak akan menghapus riwayat transaksi atau reservasi.</p>
         </div>
     </div>
 </div>

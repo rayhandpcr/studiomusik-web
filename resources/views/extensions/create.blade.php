@@ -315,69 +315,6 @@
         margin-top: 10px;
     }
 
-    /* KARTU BAWAH: INFORMASI PENTING!!! */
-    .card-warning-bottom {
-        margin-top: 20px;
-        background: #FFFFFF;
-        border: 1px solid rgba(185, 28, 28, 0.35);
-        box-shadow: 0 1px 3px rgba(185, 28, 28, 0.04);
-        border-radius: 10px;
-        padding: 20px 24px;
-    }
-
-    .warning-h2 {
-        font-family: var(--font-playfair);
-        font-size: 19px;
-        font-weight: 400;
-        color: #B91C1C;
-        margin-bottom: 12px;
-    }
-
-    .badge-warning-sim {
-        display: inline-block;
-        background: rgba(185, 28, 28, 0.08);
-        border: 1px solid rgba(185, 28, 28, 0.25);
-        color: #B91C1C;
-        border-radius: 999px;
-        padding: 3px 10px;
-        font-size: 11px;
-        font-weight: 500;
-    }
-
-    .warning-para-1 {
-        font-size: 13px;
-        color: #1C3562;
-        margin-top: 12px;
-        line-height: 1.55;
-    }
-
-    .warning-para-2 {
-        font-size: 13px;
-        color: #475974;
-        margin-top: 10px;
-        line-height: 1.55;
-    }
-
-    .btn-warning-disabled {
-        margin-top: 14px;
-        background: rgba(185, 28, 28, 0.06);
-        border: 1px solid rgba(185, 28, 28, 0.2);
-        color: #B91C1C;
-        padding: 9px 18px;
-        border-radius: 7px;
-        font-size: 13px;
-        cursor: not-allowed;
-        display: inline-block;
-        user-select: none;
-    }
-
-    .warning-note-bottom {
-        font-size: 12px;
-        color: #475974;
-        margin-top: 12px;
-        line-height: 1.5;
-    }
-
     /* Responsive */
     @media (max-width: 900px) {
         .ext-main-grid {
@@ -413,14 +350,6 @@
     $currEndH = (int) explode(':', str_replace('.', ':', $selectedEnd))[0];
     $initExtraEndH = min(24, $currEndH + 1);
     $initExtraRange = sprintf('%02d.00–%02d.00', $currEndH, $initExtraEndH);
-
-    // Data simulasi kartu bawah
-    $simRange = $simConflict['conflict_range'] ?? sprintf('%02d.00–%02d.00', $currEndH, min(24, $currEndH + 2));
-    $simSlot = $simConflict['conflict_slot'] ?? sprintf('%02d.00–%02d.00', min(24, $currEndH + 1), min(24, $currEndH + 2));
-    $simCode = $simConflict['conflict_code'] ?? 'Studio-002';
-    $simHours = $simConflict['conflict_hours'] ?? 2;
-    $simCalc = $simConflict['conflict_calc'] ?? ('2 × Rp' . number_format($selectedPrice, 0, ',', '.') . ' = Rp' . number_format($selectedPrice * 2, 0, ',', '.'));
-    $simSafe = $simConflict['safe_range'] ?? sprintf('%02d.00–%02d.00', $currEndH, min(24, $currEndH + 1));
 @endphp
 
 <!-- ================= 1. HEADER HALAMAN ================= -->
@@ -435,9 +364,6 @@
         <div class="page-header-text">
             <div class="page-eyebrow">Pelanggan / Desktop / Ajukan Perpanjangan</div>
             <h1 class="ext-page-h1">Ajukan Perpanjangan</h1>
-            <p class="page-subtitle">
-                Tambahkan waktu latihan pada reservasi aktif. Persetujuan mengikuti ketersediaan studio.
-            </p>
         </div>
     </div>
 </div>
@@ -645,40 +571,6 @@
         </form>
     </div>
 </div>
-
-<!-- ================= 3. KARTU BAWAH LEBAR PENUH (INFORMASI PENTING!!!) ================= -->
-<div class="card-warning-bottom">
-    <h2 class="warning-h2">Informasi Penting!!!</h2>
-
-    <!-- Pill Badge Merah/Marun -->
-    <div>
-        <span id="simBadgeText" class="badge-warning-sim">
-            Bentrok &middot; simulasi tambah 2 jam
-        </span>
-    </div>
-
-    <!-- Paragraf 1 -->
-    <p class="warning-para-1">
-        Jika memilih <span id="simConflictRange">{{ $simRange }}</span>, tapi slot <span id="simConflictSlot">{{ $simSlot }}</span> telah dipesan untuk <span id="simConflictCode">{{ $simCode }}</span>. Pengajuan <span id="simConflictHours">{{ $simHours }}</span> jam tidak dapat dikirim.
-    </p>
-
-    <!-- Paragraf 2 -->
-    <p class="warning-para-2">
-        Biaya simulasi: <span id="simCalcText">{{ $simCalc }}</span>. Tidak ditambahkan ke tagihan.
-    </p>
-
-    <!-- Tombol Indikator Gelap Non-Aktif -->
-    <div>
-        <span class="btn-warning-disabled">
-            Tidak dapat diajukan
-        </span>
-    </div>
-
-    <!-- Teks Catatan Bawah -->
-    <p class="warning-note-bottom">
-        Pilih tambahan 1 jam (<span id="simSafeRange">{{ $simSafe }}</span>) agar tidak bentrok. Kedua kondisi ini adalah pilihan durasi yang berbeda.
-    </p>
-</div>
 @endsection
 
 @section('page_js')
@@ -752,16 +644,6 @@
                 <option value="3" ${currentHours === '3' ? 'selected' : ''}>3 jam · ${formatRupiah(pricePerHour * 3)}</option>
             `;
         }
-
-        // Perbarui simulasi kartu bawah secara dinamis
-        const endH = parseInt(end.replace('.', ':').split(':')[0], 10);
-        const sim1H = Math.min(24, endH + 1);
-        const sim2H = Math.min(24, endH + 2);
-
-        document.getElementById('simConflictRange').textContent = `${String(endH).padStart(2, '0')}.00–${String(sim2H).padStart(2, '0')}.00`;
-        document.getElementById('simConflictSlot').textContent = `${String(sim1H).padStart(2, '0')}.00–${String(sim2H).padStart(2, '0')}.00`;
-        document.getElementById('simSafeRange').textContent = `${String(endH).padStart(2, '0')}.00–${String(sim1H).padStart(2, '0')}.00`;
-        document.getElementById('simCalcText').textContent = `2 × ${formatRupiah(pricePerHour)} = ${formatRupiah(pricePerHour * 2)}`;
 
         // Jalankan pengecekan ketersediaan
         checkAvailability();
@@ -838,11 +720,6 @@
                 btnSubmit.textContent = 'Tidak dapat diajukan';
             }
 
-            // Hubungkan info konflik real di kartu bawah jika ada
-            if (data.conflict_code && data.conflict_slot) {
-                document.getElementById('simConflictCode').textContent = data.conflict_code;
-                document.getElementById('simConflictSlot').textContent = data.conflict_slot;
-            }
         } catch (err) {
             console.error('Error checking availability:', err);
             badge.className = 'badge-avail badge-avail-red';
